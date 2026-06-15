@@ -1,0 +1,29 @@
+# ── Private mental-health data — NEVER commit ──────────────────────────────
+# Per-profile private knowledge (filled-in personal files). The example/ profile
+# ships as a blank template on purpose; everything else stays local.
+profiles/*/about.md
+profiles/*/safety-plan.md
+profiles/*/staying-well-plan.md
+!profiles/example/about.md
+!profiles/example/safety-plan.md
+!profiles/example/staying-well-plan.md
+
+# Chat transcripts, learned memory, mood/diary history, points ledgers — all private
+profiles/*/conversations/
+profiles/*/.session.json
+profiles/*/memory.md
+profiles/*/checkins.json
+profiles/*/diary.json
+profiles/*/progress.json
+profiles/*/rewards.json
+profiles/*/redemptions.json
+
+# Per-profile access tokens (credentials)
+profiles/*/.access-token
+
+# ── Build artifacts / logs / deps ──────────────────────────────────────────
+jai-app/node_modules/
+jai-app/*.log
+jai-app/healjai.apk
+node_modules/
+*.log

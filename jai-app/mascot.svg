@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="240" height="240" role="img" aria-label="อิงอิง — สปริงต์ตัวน้อยของฮีลใจ">
+  <circle cx="24" cy="24" r="24" fill="#e4ecdd"/>
+  <g fill="none" stroke="#7aa080" stroke-width="1.6" stroke-linecap="round"><path d="M24,14 C24,11.5 24,9.5 24,7.8"/></g>
+  <path d="M24,8.2 C26.2,5.4 28.8,4.4 31,4.4 C31,7 28.6,8.8 24,8.2 Z" fill="#83a888"/>
+  <path d="M24,9 C21.9,6.6 19.5,5.7 17.6,5.7 C17.6,8 19.9,9.6 24,9 Z" fill="#6f9576"/>
+  <path d="M24,13.6 C31,13.6 37,18.8 37,26.8 C37,34.6 31,40.8 24,40.8 C17,40.8 11,34.6 11,26.8 C11,18.8 17,13.6 24,13.6 Z" fill="#fafcf7" stroke="#c0d2b9" stroke-width="1.6"/>
+  <ellipse cx="15.8" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/>
+  <ellipse cx="32.2" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/>
+  <g fill="none" stroke="#46553f" stroke-width="1.7" stroke-linecap="round">
+    <path d="M17,27 Q19,24.4 21,27"/>
+    <path d="M27,27 Q29,24.4 31,27"/>
+    <path d="M21.4,30.8 Q24,33.2 26.6,30.8"/>
+  </g>
+</svg>

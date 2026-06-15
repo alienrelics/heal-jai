@@ -1,0 +1,10 @@
+{
+  "id": "example",
+  "email": "you@example.com",
+  "person": "คุณ",
+  "wordmark": "ฮีลใจ",
+  "companion": "อิงอิง",
+  "status": "อยู่ตรงนี้กับเค้านะ",
+  "opener": "สวัสดีนะ อิงอิงอยู่ตรงนี้ ไม่ไปไหน วันนี้เป็นยังไงบ้าง อยากเล่าอะไรให้อิงอิงฟังก็ได้นะ",
+  "knowledge": ["about.md", "safety-plan.md", "staying-well-plan.md"]
+}

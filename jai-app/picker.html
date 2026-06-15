@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ฮีลใจ</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-a:#f1ebdf; --bg-b:#ece5d9; --bg-glow:#f7f0e3;
+    --panel:#fbf7ef; --ink:#36302a; --ink-soft:#897f70; --line:#e0d8c9;
+    --accent:#5f7e66; --card-shadow:0 2px 8px rgba(74,58,40,.07), 0 1px 2px rgba(74,58,40,.05);
+    --ease:cubic-bezier(0.2,0.8,0.2,1);
+    --font-serif:"Noto Serif Thai",serif;
+    --font-sans:"IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    background:linear-gradient(160deg,var(--bg-a),var(--bg-b));
+    color:var(--ink); font-family:var(--font-sans);
+    display:flex; align-items:center; justify-content:center; min-height:100dvh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .ambient{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(115% 80% at 50% -8%, var(--bg-glow) 0%, rgba(247,240,227,0) 55%),
+      radial-gradient(90% 70% at 72% 112%, #f2ebdc 0%, rgba(242,235,220,0) 60%);
+    animation:breathe 16s var(--ease) infinite;}
+  @keyframes breathe{0%,100%{opacity:.5;transform:scale(1);}50%{opacity:.92;transform:scale(1.03);}}
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:420px;padding:32px 24px;text-align:center;}
+  .crown{width:64px;height:64px;border-radius:50%;overflow:hidden;margin:0 auto 16px;box-shadow:var(--card-shadow);}
+  .crown svg{display:block;width:100%;height:100%;}
+  h1{font-family:var(--font-serif);font-weight:600;font-size:26px;margin:0 0 4px;}
+  .sub{color:var(--ink-soft);font-size:15px;margin:0 0 28px;}
+
+  .cards{display:flex;flex-direction:column;gap:12px;text-align:left;}
+  .card{
+    display:flex;align-items:center;gap:14px;width:100%;
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:14px 16px;cursor:pointer;color:inherit;font:inherit;
+    box-shadow:var(--card-shadow);
+    transition:transform 180ms var(--ease),border-color 180ms var(--ease),box-shadow 180ms var(--ease);
+  }
+  .card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 6px 16px rgba(74,58,40,.10);}
+  .card:focus-visible{outline:3px solid rgba(95,126,102,.5);outline-offset:2px;}
+  .card .av{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none;box-shadow:inset 0 0 0 1px rgba(74,102,80,.10);}
+  .card .av svg{display:block;width:100%;height:100%;}
+  .card .txt{display:flex;flex-direction:column;}
+  .card .person{font-family:var(--font-serif);font-weight:600;font-size:18px;}
+  .card .desc{color:var(--ink-soft);font-size:13.5px;margin-top:1px;}
+  .card .go{margin-left:auto;color:var(--ink-soft);width:20px;height:20px;flex:none;}
+
+  .empty{color:var(--ink-soft);font-size:15px;padding:20px;}
+  @media (prefers-reduced-motion: reduce){.ambient{animation:none;opacity:.7;}.card{transition:none;}}
+</style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="wrap">
+    <div class="crown" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e4ecdd"/><g fill="none" stroke="#7aa080" stroke-width="1.6" stroke-linecap="round"><path d="M24,14 C24,11.5 24,9.5 24,7.8"/></g><path d="M24,8.2 C26.2,5.4 28.8,4.4 31,4.4 C31,7 28.6,8.8 24,8.2 Z" fill="#83a888"/><path d="M24,9 C21.9,6.6 19.5,5.7 17.6,5.7 C17.6,8 19.9,9.6 24,9 Z" fill="#6f9576"/><path d="M24,13.6 C31,13.6 37,18.8 37,26.8 C37,34.6 31,40.8 24,40.8 C17,40.8 11,34.6 11,26.8 C11,18.8 17,13.6 24,13.6 Z" fill="#fafcf7" stroke="#c0d2b9" stroke-width="1.6"/><ellipse cx="15.8" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><ellipse cx="32.2" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><g fill="none" stroke="#46553f" stroke-width="1.7" stroke-linecap="round"><path d="M17,27 Q19,24.4 21,27"/><path d="M27,27 Q29,24.4 31,27"/><path d="M21.4,30.8 Q24,33.2 26.6,30.8"/></g></svg></div>
+    <h1>ฮีลใจ</h1>
+    <p class="sub">นี่คือพื้นที่ของใคร</p>
+    <div class="cards" id="cards"><div class="empty">กำลังโหลด…</div></div>
+  </main>
+
+<script>
+  const MASCOT = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e4ecdd"/><g fill="none" stroke="#7aa080" stroke-width="1.6" stroke-linecap="round"><path d="M24,14 C24,11.5 24,9.5 24,7.8"/></g><path d="M24,8.2 C26.2,5.4 28.8,4.4 31,4.4 C31,7 28.6,8.8 24,8.2 Z" fill="#83a888"/><path d="M24,9 C21.9,6.6 19.5,5.7 17.6,5.7 C17.6,8 19.9,9.6 24,9 Z" fill="#6f9576"/><path d="M24,13.6 C31,13.6 37,18.8 37,26.8 C37,34.6 31,40.8 24,40.8 C17,40.8 11,34.6 11,26.8 C11,18.8 17,13.6 24,13.6 Z" fill="#fafcf7" stroke="#c0d2b9" stroke-width="1.6"/><ellipse cx="15.8" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><ellipse cx="32.2" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><g fill="none" stroke="#46553f" stroke-width="1.7" stroke-linecap="round"><path d="M17,27 Q19,24.4 21,27"/><path d="M27,27 Q29,24.4 31,27"/><path d="M21.4,30.8 Q24,33.2 26.6,30.8"/></g></svg>';
+  const CHEV = '<svg class="go" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  fetch('/api/profiles').then(r=>r.json()).then(list=>{
+    const cards = document.getElementById('cards');
+    if(!list.length){ cards.innerHTML = '<div class="empty">ยังไม่มีโปรไฟล์</div>'; return; }
+    cards.innerHTML = '';
+    list.forEach(p=>{
+      const btn = document.createElement('button');
+      btn.className = 'card';
+      btn.innerHTML =
+        '<span class="av" aria-hidden="true">'+MASCOT+'</span>'+
+        '<span class="txt"><span class="person">'+p.person+'</span>'+
+        '<span class="desc">พื้นที่ของ '+p.person+'</span></span>'+CHEV;
+      btn.addEventListener('click', ()=>{ location.href = '/app?profile='+encodeURIComponent(p.id); });
+      cards.appendChild(btn);
+    });
+  }).catch(()=>{
+    document.getElementById('cards').innerHTML = '<div class="empty">โหลดโปรไฟล์ไม่ได้</div>';
+  });
+</script>
+</body>
+</html>

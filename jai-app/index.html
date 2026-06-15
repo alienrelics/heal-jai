@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ฮีลใจ — อิงอิง</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
+<meta name="theme-color" content="#f1ebdf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ฮีลใจ">
+<link rel="apple-touch-icon" href="/logo.svg">
+<script>
+(function(){
+  var q = new URLSearchParams(location.search), p = q.get('profile'), k = q.get('k');
+  if(!p) return;
+  var l = document.createElement('link'); l.rel = 'manifest';
+  l.href = '/manifest?profile=' + encodeURIComponent(p) + (k ? '&k=' + encodeURIComponent(k) : '');
+  document.head.appendChild(l);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-a:#f1ebdf;
+    --bg-b:#ece5d9;
+    --bg-glow:#f7f0e3;
+    --panel:#fbf7ef;
+    --ink:#36302a;
+    --ink-soft:#897f70;
+    --ink-faint:#a99e8d;
+    --line:#e0d8c9;
+
+    --jai-bg:#fcf9f3;
+    --jai-hair:#efe7d8;
+    --jai-ink:#38322b;
+
+    --her-a:#5f7e66;
+    --her-b:#56745d;
+    --her-ink:#f6f8f2;
+
+    --av-a:#edf3e7;
+    --av-b:#e4ecdd;
+    --av-glyph:#4a6650;
+
+    --accent:#5f7e66;
+    --accent-ink:#f6f8f2;
+
+    --crisis-bg:#f4e9df;
+    --crisis-border:#e6cdba;
+    --crisis-ink:#7e4631;
+    --crisis-strong:#9a4527;
+
+    --card-shadow:0 2px 8px rgba(74,58,40,.07), 0 1px 2px rgba(74,58,40,.05);
+    --ease:cubic-bezier(0.2,0.8,0.2,1);
+    --font-serif:"Noto Serif Thai",serif;
+    --font-sans:"IBM Plex Sans Thai","Noto Sans Thai","Sarabun",system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background:linear-gradient(160deg, var(--bg-a), var(--bg-b));
+    color:var(--ink);
+    font-family:var(--font-sans);
+    font-size:17.5px;
+    line-height:1.66;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  /* ── Ambient warm glow ───────────────────────────── */
+  .ambient{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(115% 80% at 50% -8%, var(--bg-glow) 0%, rgba(247,240,227,0) 55%),
+      radial-gradient(90% 70% at 72% 112%, #f2ebdc 0%, rgba(242,235,220,0) 60%);
+    animation:breathe 16s var(--ease) infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.5;transform:scale(1);}
+    50%{opacity:.92;transform:scale(1.03);}
+  }
+
+  /* ── App shell ───────────────────────────────────── */
+  .app{
+    position:relative;
+    z-index:1;
+    display:flex;
+    flex-direction:column;
+    height:100dvh;
+    max-width:760px;
+    margin:0 auto;
+  }
+
+  /* ── Avatar ──────────────────────────────────────── */
+  .avatar{
+    flex:none;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:inset 0 0 0 1px rgba(74,102,80,.10);
+    user-select:none;
+  }
+  .avatar svg{display:block;width:100%;height:100%;}
+
+  /* ── Header ──────────────────────────────────────── */
+  header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:13px 22px;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(to bottom, rgba(251,247,239,.9), rgba(251,247,239,.66));
+    backdrop-filter:blur(8px);
+    box-shadow:0 1px 0 rgba(74,58,40,.03);
+  }
+  header .avatar{width:40px;height:40px;}
+  .head-text{display:flex;flex-direction:column;line-height:1.2;min-width:0;}
+  .wordmark{
+    font-family:var(--font-serif);
+    font-weight:600;
+    font-size:20px;
+    color:var(--ink);
+  }
+  .status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    margin-top:2px;
+    white-space:nowrap;
+  }
+  .status #statusText{overflow:hidden;text-overflow:ellipsis;}
+  .presence{position:relative;width:9px;height:9px;flex:none;}
+  .presence .dot{position:absolute;inset:0;border-radius:50%;background:var(--accent);}
+  .presence .ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:1.5px solid var(--accent);
+    animation:pulsering 2.8s var(--ease) infinite;
+  }
+  @keyframes pulsering{
+    0%{transform:scale(1);opacity:.5;}
+    70%{transform:scale(2.7);opacity:0;}
+    100%{transform:scale(2.7);opacity:0;}
+  }
+  .hactions{ margin-left:auto; display:flex; align-items:center; gap:8px; }
+  .hbtn{
+    display:flex; align-items:center; gap:6px;
+    border:1px solid var(--line); background:rgba(251,247,239,.6);
+    color:var(--ink-soft); font-family:var(--font-sans); font-size:13px;
+    padding:7px 13px; border-radius:999px; cursor:pointer;
+    transition:color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+  }
+  .hbtn:hover{color:var(--ink); border-color:var(--accent); background:rgba(251,247,239,.95);}
+  .hbtn:focus-visible{outline:3px solid rgba(95,126,102,.4); outline-offset:2px;}
+  .hbtn:disabled{opacity:.5; cursor:default;}
+  .hbtn svg{width:15px; height:15px; flex:none;}
+  .sysnote{
+    align-self:center; text-align:center; max-width:80%;
+    font-size:13.5px; color:var(--ink-soft);
+    background:rgba(251,247,239,.7); border:1px solid var(--line);
+    padding:9px 15px; border-radius:16px; margin:6px auto;
+  }
+  @media (max-width:520px){ .hbtn span{display:none;} .hbtn{padding:8px;} }
+
+  /* ── Chat scroll area ────────────────────────────── */
+  .scroll{
+    flex:1;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .thread{
+    min-height:100%;
+    max-width:600px;
+    margin:0 auto;
+    padding:22px 22px 26px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+  }
+
+  /* date pill */
+  .datepill{
+    align-self:center;
+    margin-bottom:18px;
+    font-size:13px;
+    color:var(--ink-soft);
+    background:rgba(251,247,239,.7);
+    border:1px solid var(--line);
+    padding:4px 14px;
+    border-radius:999px;
+    box-shadow:var(--card-shadow);
+  }
+
+  /* ── Message rows ────────────────────────────────── */
+  .row{
+    display:flex;
+    align-items:flex-end;
+    gap:9px;
+    margin-top:16px;
+  }
+  .row.grouped{margin-top:4px;}
+  .row.jai{justify-content:flex-start;}
+  .row.her{justify-content:flex-end;}
+
+  .row .avatar{width:30px;height:30px;margin-bottom:18px;}
+  .row.grouped .avatar{visibility:hidden;}
+
+  .stack{display:flex;flex-direction:column;max-width:80%;}
+  .row.her .stack{align-items:flex-end;}
+
+  .bubble{
+    padding:11px 15px;
+    font-size:17px;
+    line-height:1.62;
+    text-wrap:pretty;
+  }
+  .bubble.appear{
+    animation:enter 300ms var(--ease) both;
+  }
+  .row.jai .bubble{
+    background:var(--jai-bg);
+    border:1px solid var(--jai-hair);
+    color:var(--jai-ink);
+    box-shadow:var(--card-shadow);
+    border-radius:18px 18px 18px 6px;
+  }
+  .row.her .bubble{
+    background:linear-gradient(to bottom, var(--her-a), var(--her-b));
+    color:var(--her-ink);
+    box-shadow:0 2px 8px rgba(74,90,60,.16);
+    border-radius:18px 18px 6px 18px;
+  }
+  /* group corner smoothing */
+  .row.jai.grouped .bubble{border-top-left-radius:6px;}
+  .row.her.grouped .bubble{border-top-right-radius:6px;}
+
+  @keyframes enter{
+    from{opacity:0;transform:translateY(9px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .time{
+    font-size:12px;
+    color:var(--ink-faint);
+    margin-top:5px;
+    padding:0 4px;
+  }
+
+  /* ── Typing indicator ────────────────────────────── */
+  .row.typing .bubble{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:14px 16px;
+    background:var(--jai-bg);
+    border:1px solid var(--jai-hair);
+    box-shadow:var(--card-shadow);
+    border-radius:18px 18px 18px 6px;
+  }
+  .tdot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--accent);
+    opacity:.32;
+    animation:breath-dot 1.6s var(--ease) infinite;
+  }
+  .tdot:nth-child(2){animation-delay:.25s;}
+  .tdot:nth-child(3){animation-delay:.5s;}
+  @keyframes breath-dot{
+    0%,100%{opacity:.28;}
+    50%{opacity:.95;}
+  }
+
+  /* ── Composer panel ──────────────────────────────── */
+  .composer{
+    padding:13px 22px 14px;
+    border-top:1px solid var(--line);
+    background:linear-gradient(to top, rgba(251,247,239,.94), rgba(251,247,239,.74));
+    backdrop-filter:blur(8px);
+    box-shadow:0 -3px 14px rgba(74,58,40,.05);
+  }
+  .composer-inner{
+    max-width:600px;
+    margin:0 auto;
+    display:flex;
+    align-items:flex-end;
+    gap:10px;
+  }
+  .field{
+    flex:1;
+    display:flex;
+    align-items:center;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:23px;
+    padding:5px 8px 5px 18px;
+    box-shadow:var(--card-shadow);
+    transition:border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+  }
+  .field:focus-within{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(95,126,102,.22);
+  }
+  textarea{
+    flex:1;
+    border:none;background:transparent;resize:none;outline:none;
+    font-family:var(--font-sans);
+    font-size:17px;
+    line-height:1.6;
+    color:var(--ink);
+    max-height:140px;
+    padding:7px 0;
+  }
+  textarea::placeholder{color:var(--ink-soft);opacity:.85;}
+
+  .send{
+    flex:none;
+    width:46px;height:46px;
+    border-radius:50%;
+    border:none;
+    background:var(--accent);
+    color:var(--accent-ink);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    box-shadow:var(--card-shadow);
+    transition:transform 200ms var(--ease), background 200ms var(--ease), opacity 200ms var(--ease);
+  }
+  .send:hover{transform:translateY(-1px);background:var(--her-b);}
+  .send:active{transform:translateY(0);}
+  .send:disabled{opacity:.45;cursor:default;transform:none;}
+  .send:focus-visible{outline:3px solid rgba(95,126,102,.5);outline-offset:2px;}
+  .send svg{width:21px;height:21px;display:block;}
+
+  .mic{
+    flex:none;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    box-shadow:var(--card-shadow);transition:color .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+  }
+  .mic svg{width:21px;height:21px;display:block;}
+  .mic:hover{color:var(--ink);border-color:var(--accent);}
+  .mic:focus-visible{outline:3px solid rgba(95,126,102,.5);outline-offset:2px;}
+  .mic.listening{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);animation:micpulse 1.4s var(--ease) infinite;}
+  @keyframes micpulse{0%,100%{box-shadow:0 0 0 0 rgba(95,126,102,.45);}50%{box-shadow:0 0 0 7px rgba(95,126,102,0);}}
+  @media (prefers-reduced-motion: reduce){ .mic.listening{animation:none;} }
+
+  /* ── Crisis bar ──────────────────────────────────── */
+  .crisis{
+    border-top:1px solid var(--crisis-border);
+    background:var(--crisis-bg);
+  }
+  .crisis summary{
+    list-style:none;cursor:pointer;
+    display:flex;align-items:center;gap:11px;
+    padding:13px 22px;
+    max-width:600px;margin:0 auto;
+    color:var(--crisis-ink);
+    font-size:15px;
+  }
+  .crisis summary::-webkit-details-marker{display:none;}
+  .crisis .heart{flex:none;width:19px;height:19px;color:var(--crisis-strong);}
+  .crisis summary .label{flex:1;}
+  .crisis .chev{flex:none;width:18px;height:18px;color:var(--crisis-ink);transition:transform 240ms var(--ease);}
+  .crisis[open] .chev{transform:rotate(180deg);}
+
+  .crisis-body{
+    max-width:600px;margin:0 auto;
+    padding:2px 22px 18px;
+    animation:enter 280ms var(--ease) both;
+  }
+  .crisis-body ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:11px;}
+  .crisis-body li{
+    font-size:15px;line-height:1.6;
+    color:var(--crisis-ink);
+    padding-left:15px;
+    border-left:2px solid var(--crisis-border);
+  }
+  .crisis-body li .lead{display:block;color:var(--ink-soft);font-size:13.5px;margin-bottom:1px;}
+  .crisis-body li b{color:var(--crisis-ink);font-weight:500;}
+  .crisis-body li.urgent b{color:var(--crisis-strong);}
+  .crisis-body .tel{color:var(--crisis-strong);font-weight:500;white-space:nowrap;}
+
+  /* ── Conversation drawer ─────────────────────────── */
+  .menu-btn{
+    flex:none; width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(251,247,239,.6);
+    color:var(--ink-soft); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; margin-right:2px;
+    transition:color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+  }
+  .menu-btn:hover{color:var(--ink); border-color:var(--accent); background:rgba(251,247,239,.95);}
+  .menu-btn:focus-visible{outline:3px solid rgba(95,126,102,.4); outline-offset:2px;}
+  .menu-btn svg{width:19px; height:19px;}
+
+  /* ── Ambient sound button ──────────────────────────── */
+  .sndbtn{
+    flex:none; width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--line); background:rgba(251,247,239,.6);
+    color:var(--ink-faint); display:flex; align-items:center; justify-content:center;
+    cursor:pointer; position:relative;
+    transition:color 200ms var(--ease), border-color 200ms var(--ease), background 200ms var(--ease);
+  }
+  .sndbtn:hover{color:var(--ink-soft); border-color:var(--accent); background:rgba(251,247,239,.95);}
+  .sndbtn.on{color:var(--accent); border-color:var(--accent); background:rgba(95,126,102,.10);}
+  .sndbtn svg{width:17px; height:17px; flex:none;}
+  .snd-wave{transition:opacity 200ms var(--ease);}
+  .sndbtn:not(.on) .snd-wave{opacity:0;}
+  @keyframes snd-pulse{0%,100%{opacity:.6;}50%{opacity:1;}}
+  .sndbtn.on{animation:snd-pulse 3s ease-in-out infinite;}
+  .snd-toast{
+    position:absolute; bottom:calc(100% + 8px); left:50%; transform:translateX(-50%);
+    background:rgba(54,48,42,.82); color:#f7f3ed; font-size:11.5px; padding:3px 10px;
+    border-radius:999px; white-space:nowrap; pointer-events:none;
+    opacity:0; transition:opacity .25s;
+    font-family:var(--font-sans); line-height:1.6;
+  }
+  .snd-toast.show{opacity:1;}
+
+  .scrim{
+    position:fixed; inset:0; z-index:8;
+    background:rgba(54,48,42,.28); backdrop-filter:blur(1px);
+    opacity:0; visibility:hidden; transition:opacity 240ms var(--ease), visibility 240ms var(--ease);
+  }
+  .scrim.open{opacity:1; visibility:visible;}
+
+  .drawer{
+    position:fixed; top:0; left:0; z-index:9;
+    width:300px; max-width:84vw; height:100dvh;
+    background:var(--panel); border-right:1px solid var(--line);
+    box-shadow:2px 0 18px rgba(74,58,40,.10);
+    transform:translateX(-100%); transition:transform 280ms var(--ease);
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    display:flex; align-items:center; gap:10px;
+    padding:16px 18px 12px; border-bottom:1px solid var(--line);
+  }
+  .drawer-head .title{font-family:var(--font-serif); font-weight:600; font-size:17px; color:var(--ink);}
+  .drawer-head .close{
+    margin-left:auto; width:32px; height:32px; border-radius:50%;
+    border:none; background:transparent; color:var(--ink-soft); cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .drawer-head .close:hover{color:var(--ink); background:rgba(74,58,40,.06);}
+  .drawer-head .close svg{width:18px; height:18px;}
+
+  .newchat{
+    margin:12px 14px 6px; padding:11px 14px;
+    display:flex; align-items:center; gap:9px;
+    border:1px solid var(--accent); border-radius:14px;
+    background:rgba(95,126,102,.08); color:var(--accent);
+    font-family:var(--font-sans); font-size:15px; font-weight:500; cursor:pointer;
+    transition:background 180ms var(--ease);
+  }
+  .newchat:hover{background:rgba(95,126,102,.16);}
+  .newchat svg{width:17px; height:17px; flex:none;}
+
+  .convlist{flex:1; overflow-y:auto; padding:6px 10px 18px;}
+  .convgroup{
+    font-size:12px; color:var(--ink-faint); font-weight:500;
+    padding:14px 8px 5px; letter-spacing:.02em;
+  }
+  .convitem{
+    position:relative; width:100%; text-align:left;
+    display:flex; flex-direction:column; gap:2px;
+    padding:9px 34px 9px 11px; border:none; border-radius:11px;
+    background:transparent; color:var(--ink); font:inherit; cursor:pointer;
+    transition:background 150ms var(--ease);
+  }
+  .convitem:hover{background:rgba(74,58,40,.05);}
+  .convitem.active{background:rgba(95,126,102,.13);}
+  .convitem .ct{font-size:14.5px; line-height:1.35; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .convitem .cd{font-size:12px; color:var(--ink-faint);}
+  .conv-del{
+    position:absolute; top:50%; right:6px; transform:translateY(-50%);
+    width:26px; height:26px; border-radius:50%;
+    border:none; background:transparent; color:var(--ink-faint); cursor:pointer;
+    display:none; align-items:center; justify-content:center;
+  }
+  .convitem:hover .conv-del, .convitem.active .conv-del{display:flex;}
+  .conv-del:hover{color:var(--crisis-strong); background:rgba(154,69,39,.10);}
+  .conv-del svg{width:15px; height:15px;}
+  .convlist .empty{color:var(--ink-faint); font-size:14px; padding:16px 10px;}
+  .drawer-foot{
+    border:none; border-top:1px solid var(--line); background:transparent; width:100%;
+    text-align:center; font-family:var(--font-sans); font-size:12px; color:var(--ink-faint);
+    padding:11px 10px; cursor:pointer; display:none;
+  }
+  .drawer-foot:hover{ color:var(--ink-soft); }
+
+  /* ── Reward system ─────────────────────────────── */
+  :root{
+    --card:#fcf9f3; --card-hair:#efe7d8;
+    --accent-dk:#56745d; --accent-tint:#e9f0e4; --accent-tint-hair:#d2dec9;
+    --face:#46553f;
+    --shadow-lift:0 8px 24px rgba(74,58,40,.12), 0 2px 6px rgba(74,58,40,.06);
+  }
+  /* streak pill in header */
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    background:var(--panel);border:1px solid var(--line);color:var(--ink);
+    font-family:var(--font-sans);font-size:13.5px;font-weight:500;
+    padding:6px 12px 6px 9px;border-radius:999px;box-shadow:var(--card-shadow);
+    cursor:pointer;transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease);
+  }
+  .pill svg{width:17px;height:17px;flex:none;}
+  .pill .pts{color:var(--accent-dk);font-weight:600;}
+  .pill:active{transform:scale(.97);background:var(--accent-tint);border-color:var(--accent-tint-hair);}
+  @media (max-width:520px){ .pill .lbl-d{display:none;} }
+
+  /* check-in entry button (header) */
+  .checkbtn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    background:var(--accent);color:var(--accent-ink);
+    font-family:var(--font-sans);font-size:13px;font-weight:500;white-space:nowrap;
+    padding:7px 14px;border:none;border-radius:999px;box-shadow:var(--card-shadow);
+    cursor:pointer;transition:transform .2s var(--ease),background .2s var(--ease);
+  }
+  .checkbtn svg{width:16px;height:16px;}
+  .checkbtn:hover{background:var(--accent-dk);}
+  .checkbtn:disabled,.checkbtn.done{background:var(--panel);color:var(--accent-dk);border:1.5px solid var(--accent-tint-hair);box-shadow:var(--card-shadow);cursor:default;}
+  @media (max-width:520px){ .checkbtn{padding:7px 12px;} }
+  /* drawer profile label + progress row */
+  .drawer-head .head-stack{display:flex;flex-direction:column;gap:1px;min-width:0;}
+  .drawer-person{font-size:12.5px;color:var(--ink-soft);}
+  .drawer-prog{
+    box-sizing:border-box;width:calc(100% - 28px);margin:10px 14px 2px;
+    display:flex;align-items:center;gap:9px;
+    background:var(--accent-tint);border:1px solid var(--accent-tint-hair);
+    border-radius:14px;padding:11px 13px;cursor:pointer;font:inherit;color:var(--ink);
+    transition:border-color .18s var(--ease);
+  }
+  .drawer-prog:hover{border-color:var(--accent);}
+  .drawer-prog .sp svg{width:18px;height:18px;display:block;}
+  .drawer-prog .dp-text{font-size:14.5px;font-weight:500;}
+  .drawer-prog .pts{color:var(--accent-dk);font-weight:600;}
+  .drawer-prog .chev{width:18px;height:18px;color:var(--ink-faint);margin-left:auto;flex:none;}
+  .drawer-link{
+    box-sizing:border-box;width:calc(100% - 28px);margin:6px 14px 0;
+    display:flex;align-items:center;gap:10px;background:none;border:none;
+    border-radius:12px;padding:11px 13px;cursor:pointer;font:inherit;font-size:15px;color:var(--ink);
+  }
+  .drawer-link:hover{background:rgba(74,58,40,.05);}
+  .drawer-link .ic{width:19px;height:19px;color:var(--accent-dk);flex:none;}
+  .drawer-link .chev{width:16px;height:16px;color:var(--ink-faint);margin-left:auto;flex:none;}
+  /* first-run nudge (shown only when no chat history): introduce, or upload a doc */
+  .intro-nudge{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px;animation:enter 320ms var(--ease) both;}
+  .intro-nudge button{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent);color:var(--accent-ink);border:none;
+    font-family:var(--font-sans);font-size:15px;font-weight:500;
+    padding:12px 22px;border-radius:999px;box-shadow:var(--card-shadow);cursor:pointer;
+    transition:background .2s var(--ease);
+  }
+  .intro-nudge button:hover{background:var(--accent-dk);}
+  .intro-nudge button svg{width:18px;height:18px;flex:none;}
+  .intro-nudge button.alt{background:var(--panel);color:var(--accent-dk);border:1px solid var(--accent-tint-hair);}
+  .intro-nudge button.alt:hover{background:var(--accent-tint);}
+
+  /* check-in cards in the thread */
+  .checkcard{
+    background:var(--card);border:1px solid var(--card-hair);
+    border-radius:18px;box-shadow:var(--card-shadow);padding:16px 16px 13px;margin-top:14px;
+    animation:enter 300ms var(--ease) both;
+  }
+  .cc-q{font-size:16px;font-weight:500;color:var(--ink);margin:0 0 13px;line-height:1.5;text-wrap:pretty;}
+  .cc-q .opt{color:var(--ink-faint);font-weight:400;font-size:13.5px;}
+  .cc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px;}
+  .skip{background:none;border:none;color:var(--ink-faint);font-family:var(--font-sans);font-size:14px;cursor:pointer;padding:6px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line);}
+  .next{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-ink);border:none;font-family:var(--font-sans);font-size:14.5px;font-weight:500;padding:9px 18px;border-radius:999px;cursor:pointer;box-shadow:var(--card-shadow);}
+  .next svg{width:15px;height:15px;}
+  .next:disabled{opacity:.45;cursor:default;}
+
+  .moodrow{display:flex;justify-content:space-between;gap:6px;}
+  .face{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;cursor:pointer;font-family:var(--font-sans);flex:1;padding:0;}
+  .face .disc{width:52px;height:52px;border-radius:50%;background:var(--panel);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;transition:transform .2s var(--ease),background .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease);}
+  .face .disc svg{width:40px;height:40px;display:block;}
+  .face .flbl{font-size:11px;color:var(--ink-soft);line-height:1.2;text-align:center;}
+  .face.sel .disc{background:var(--accent);border-color:var(--accent);transform:scale(1.06);box-shadow:0 4px 12px rgba(95,126,102,.28);}
+  .face.sel .flbl{color:var(--accent-dk);font-weight:600;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);color:var(--ink);font-family:var(--font-sans);font-size:14px;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease);}
+  .chip svg{width:14px;height:14px;opacity:0;width:0;margin-left:-6px;transition:opacity .18s var(--ease);}
+  .chip.sel{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  .chip.sel svg{opacity:1;width:14px;margin-left:0;}
+
+  .ftext{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 13px;min-height:70px;color:var(--ink);font-family:var(--font-sans);font-size:15px;line-height:1.6;resize:none;outline:none;}
+  .ftext:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(95,126,102,.18);}
+
+  /* rewards bottom sheet (fixed to viewport) */
+  .rscrim{position:fixed;inset:0;z-index:20;background:rgba(54,48,42,.34);opacity:0;visibility:hidden;transition:opacity .24s var(--ease),visibility .24s var(--ease);}
+  .rscrim.open{opacity:1;visibility:visible;}
+  .rsheet{
+    position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:560px;margin:0 auto;
+    background:var(--panel);border-top:1px solid var(--line);border-radius:24px 24px 0 0;
+    box-shadow:0 -10px 30px rgba(74,58,40,.16);padding:10px 18px 24px;
+    transform:translateY(100%);transition:transform .3s var(--ease);max-height:86dvh;overflow-y:auto;
+  }
+  .rscrim.open .rsheet{transform:translateY(0);}
+  .grab{width:38px;height:4px;border-radius:999px;background:var(--line);margin:2px auto 14px;}
+  .sheet-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:2px 0 16px;}
+  .sprout-stage{position:relative;width:90px;height:90px;display:flex;align-items:center;justify-content:center;}
+  .sprout-stage .rings{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(95,126,102,.10) 0%,rgba(95,126,102,0) 68%);animation:breathe-soft 9s var(--ease) infinite;}
+  .sprout-stage .grow{width:70px;height:70px;animation:breathe-soft 9s var(--ease) infinite;}
+  @keyframes breathe-soft{0%,100%{transform:scale(1);}50%{transform:scale(1.05);}}
+  .sheet-head .days{font-size:15px;color:var(--ink-soft);}
+  .sheet-head .pts-big{font-family:var(--font-serif);font-weight:600;font-size:32px;color:var(--ink);line-height:1.1;}
+  .sheet-head .pts-big small{font-family:var(--font-sans);font-weight:500;font-size:15px;color:var(--accent-dk);}
+  .sheet-head .warm{font-size:13px;color:var(--ink-faint);margin-top:2px;}
+  .rewards-lbl{font-size:13px;color:var(--ink-soft);letter-spacing:.04em;margin:4px 2px 11px;}
+  .reward{display:flex;align-items:center;gap:13px;background:var(--card);border:1px solid var(--card-hair);border-radius:16px;padding:13px 14px;box-shadow:var(--card-shadow);margin-bottom:11px;}
+  .reward .tile{width:46px;height:46px;border-radius:13px;flex:none;background:var(--accent-tint);border:1px solid var(--accent-tint-hair);display:flex;align-items:center;justify-content:center;color:var(--accent-dk);}
+  .reward .tile svg{width:24px;height:24px;}
+  .reward .meta{flex:1;min-width:0;}
+  .reward .rname{font-size:15px;font-weight:500;color:var(--ink);line-height:1.35;}
+  .reward .rcost{font-size:13px;color:var(--ink-soft);margin-top:2px;display:flex;align-items:center;gap:5px;}
+  .reward .rcost svg{width:13px;height:13px;}
+  .rbtn{background:var(--accent);color:var(--accent-ink);border:none;flex:none;font-family:var(--font-sans);font-size:14px;font-weight:500;padding:9px 17px;border-radius:999px;cursor:pointer;box-shadow:var(--card-shadow);min-height:40px;}
+  .rbtn.muted{background:var(--panel);color:var(--ink-faint);border:1px solid var(--line);box-shadow:none;cursor:default;font-size:13px;font-weight:400;white-space:nowrap;}
+  .reward.locked{opacity:.66;}
+  .reward.locked .tile{background:var(--panel);border-color:var(--line);color:var(--ink-faint);}
+  .sheet-msg{text-align:center;font-size:15px;color:var(--ink);padding:14px 6px;line-height:1.6;}
+  .sheet-msg .bloom{display:block;font-size:34px;margin-bottom:6px;}
+  .ticket{margin:13px auto;max-width:220px;background:var(--accent-tint);border:1.5px dashed var(--accent-tint-hair);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--ink-soft);}
+  .ticket b{display:block;font-family:var(--font-serif);font-size:28px;letter-spacing:4px;color:var(--accent-dk);margin:5px 0;}
+  .ticket .tk-sub{font-size:12px;color:var(--ink-faint);}
+  .sheet-actions{display:flex;flex-direction:column;gap:9px;margin-top:6px;}
+  .sheet-actions .primary{background:var(--accent);color:var(--accent-ink);border:none;font-family:var(--font-sans);font-size:16px;font-weight:500;padding:13px;border-radius:14px;cursor:pointer;box-shadow:var(--card-shadow);}
+  .sheet-actions .secondary{background:none;color:var(--ink-soft);border:none;font-family:var(--font-sans);font-size:15px;padding:9px;cursor:pointer;}
+  .review-nav{display:flex;align-items:center;justify-content:space-between;padding:2px 2px 12px;}
+  .review-period{font-size:15px;font-weight:600;color:var(--ink);text-align:center;flex:1;}
+  .nav-arr{background:none;border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;cursor:pointer;color:var(--ink-soft);display:flex;align-items:center;justify-content:center;flex:none;}
+  .nav-arr:hover{border-color:var(--accent);color:var(--ink);}
+  .nav-arr.hidden{opacity:0;pointer-events:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    .checkcard{animation:none;}
+    .sprout-stage .rings,.sprout-stage .grow{animation:none;}
+    .rscrim,.rsheet{transition:none;}
+  }
+
+  /* ── Reduced motion ──────────────────────────────── */
+  @media (prefers-reduced-motion: reduce){
+    .ambient{animation:none;opacity:.7;}
+    .presence .ring{animation:none;opacity:0;}
+    .bubble,.crisis-body{animation:none;}
+    .tdot{animation:none;opacity:.6;}
+    .tdot:nth-child(2){opacity:.78;}
+    .tdot:nth-child(3){opacity:.95;}
+    .drawer,.scrim{transition:none;}
+    *{scroll-behavior:auto !important;}
+  }
+
+  @media (max-width:520px){
+    body{font-size:17px;}
+    .thread{padding:18px 16px 22px;}
+    header{padding:12px 16px;}
+  }
+</style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="ประวัติบทสนทนา">
+    <div class="drawer-head">
+      <span class="head-stack"><span class="title">บทสนทนา</span><span class="drawer-person" id="drawerPerson"></span></span>
+      <button class="close" id="drawerClose" aria-label="ปิด">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <button class="drawer-prog" id="drawerProg" title="ความคืบหน้า & รางวัล" style="display:none;">
+      <span class="sp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c-1-6 2-9 7-10-3 5-4 7-7 10ZM12 21c1-5-1-8-6-9 2 4 3 6 6 9Z" stroke="#5f7e66" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+      <span class="dp-text"><span id="pillDays">0 วัน</span> · <span class="pts" id="pillPts">0 แต้ม</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="drawer-link" id="shopBtn" style="display:none;">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9h17M12 9v11M12 9C9.5 9 8 7.8 8 6.4 8 5.3 8.8 4.7 9.8 5.1 11.2 5.7 12 9 12 9Zm0 0c2.5 0 4-1.2 4-2.6 0-1.1-.8-1.7-1.8-1.3C12.8 5.7 12 9 12 9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      ร้านรางวัล
+      <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="drawer-link" id="weeklyBtn">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V5m0 14h16M4 19l5-6 4 3 6-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      สรุปสัปดาห์
+      <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="drawer-link" id="monthlyBtn">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9h17M8 3v3M16 3v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      สรุปเดือน
+      <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="drawer-link" id="diaryLogBtn">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h11a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 8h7M8 12h7M8 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      สมุดบันทึก
+      <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="newchat" id="newchat">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      บทสนทนาใหม่
+    </button>
+    <div class="convlist" id="convlist"></div>
+    <button class="drawer-foot" id="appver" title="แตะเพื่อเช็คอัปเดต"></button>
+  </aside>
+
+  <div class="app">
+    <header>
+      <button class="menu-btn" id="menuBtn" aria-label="ประวัติบทสนทนา" title="ประวัติบทสนทนา">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <span class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e4ecdd"/><g fill="none" stroke="#7aa080" stroke-width="1.6" stroke-linecap="round"><path d="M24,14 C24,11.5 24,9.5 24,7.8"/></g><path d="M24,8.2 C26.2,5.4 28.8,4.4 31,4.4 C31,7 28.6,8.8 24,8.2 Z" fill="#83a888"/><path d="M24,9 C21.9,6.6 19.5,5.7 17.6,5.7 C17.6,8 19.9,9.6 24,9 Z" fill="#6f9576"/><path d="M24,13.6 C31,13.6 37,18.8 37,26.8 C37,34.6 31,40.8 24,40.8 C17,40.8 11,34.6 11,26.8 C11,18.8 17,13.6 24,13.6 Z" fill="#fafcf7" stroke="#c0d2b9" stroke-width="1.6"/><ellipse cx="15.8" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><ellipse cx="32.2" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><g fill="none" stroke="#46553f" stroke-width="1.7" stroke-linecap="round"><path d="M17,27 Q19,24.4 21,27"/><path d="M27,27 Q29,24.4 31,27"/><path d="M21.4,30.8 Q24,33.2 26.6,30.8"/></g></svg></span>
+      <span class="head-text">
+        <span class="wordmark" id="wordmark">ฮีลใจ</span>
+        <span class="status">
+          <span class="presence"><span class="ring"></span><span class="dot"></span></span>
+          <span id="statusText">อยู่ตรงนี้กับเค้านะ</span>
+        </span>
+      </span>
+      <div class="hactions">
+        <button class="sndbtn" id="sndBtn" title="เสียงผ่อนคลาย" aria-label="เสียงผ่อนคลาย">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+            <path class="snd-wave" d="M15 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            <path class="snd-wave" d="M18.2 5.8a9.5 9.5 0 0 1 0 12.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span class="snd-toast" id="sndToast"></span>
+        </button>
+        <button class="checkbtn" id="checkinBtn" title="เช็คอินวันนี้" aria-label="เช็คอินวันนี้">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21c-1-6 2-9 7-10-3 5-4 7-7 10ZM12 21c1-5-1-8-6-9 2 4 3 6 6 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="lbl">เช็คอินวันนี้</span>
+        </button>
+        <button class="hbtn" id="diaryBtn" title="เขียนบันทึกวันนี้" aria-label="เขียนบันทึกวันนี้">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4.5h9a3 3 0 0 1 3 3V19.5H8a3 3 0 0 0-3 3V4.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9h5M9 12.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M18.5 6.5l2 2-6 6-2.6.6.6-2.6 6-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <span>บันทึก</span>
+        </button>
+        <button class="hbtn" id="introbtn" title="เล่าให้อิงอิงรู้จัก" aria-label="เล่าให้อิงอิงรู้จัก" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>เล่าให้อิงอิงรู้จัก</span>
+        </button>
+        <button class="hbtn" id="endbtn" title="จบการสนทนา" aria-label="จบการสนทนา">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>จบการสนทนา</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="scroll" id="scroll">
+      <div class="thread" id="thread" role="log" aria-live="polite" aria-label="บทสนทนากับอิงอิง">
+
+        <span class="datepill">วันนี้</span>
+
+        <div class="row jai" id="openerRow">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e4ecdd"/><g fill="none" stroke="#7aa080" stroke-width="1.6" stroke-linecap="round"><path d="M24,14 C24,11.5 24,9.5 24,7.8"/></g><path d="M24,8.2 C26.2,5.4 28.8,4.4 31,4.4 C31,7 28.6,8.8 24,8.2 Z" fill="#83a888"/><path d="M24,9 C21.9,6.6 19.5,5.7 17.6,5.7 C17.6,8 19.9,9.6 24,9 Z" fill="#6f9576"/><path d="M24,13.6 C31,13.6 37,18.8 37,26.8 C37,34.6 31,40.8 24,40.8 C17,40.8 11,34.6 11,26.8 C11,18.8 17,13.6 24,13.6 Z" fill="#fafcf7" stroke="#c0d2b9" stroke-width="1.6"/><ellipse cx="15.8" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><ellipse cx="32.2" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><g fill="none" stroke="#46553f" stroke-width="1.7" stroke-linecap="round"><path d="M17,27 Q19,24.4 21,27"/><path d="M27,27 Q29,24.4 31,27"/><path d="M21.4,30.8 Q24,33.2 26.6,30.8"/></g></svg></span>
+          <div class="stack">
+            <div class="bubble" id="opener">สวัสดีนะ อิงอิงอยู่ตรงนี้ ไม่ไปไหน วันนี้เป็นยังไงบ้าง อยากเล่าอะไรให้อิงอิงฟังก็ได้นะ</div>
+          </div>
+        </div>
+
+        <div class="row jai grouped typing" id="typing" aria-label="อิงอิงกำลังพิมพ์" style="display:none;">
+          <span class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e4ecdd"/><g fill="none" stroke="#7aa080" stroke-width="1.6" stroke-linecap="round"><path d="M24,14 C24,11.5 24,9.5 24,7.8"/></g><path d="M24,8.2 C26.2,5.4 28.8,4.4 31,4.4 C31,7 28.6,8.8 24,8.2 Z" fill="#83a888"/><path d="M24,9 C21.9,6.6 19.5,5.7 17.6,5.7 C17.6,8 19.9,9.6 24,9 Z" fill="#6f9576"/><path d="M24,13.6 C31,13.6 37,18.8 37,26.8 C37,34.6 31,40.8 24,40.8 C17,40.8 11,34.6 11,26.8 C11,18.8 17,13.6 24,13.6 Z" fill="#fafcf7" stroke="#c0d2b9" stroke-width="1.6"/><ellipse cx="15.8" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><ellipse cx="32.2" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><g fill="none" stroke="#46553f" stroke-width="1.7" stroke-linecap="round"><path d="M17,27 Q19,24.4 21,27"/><path d="M27,27 Q29,24.4 31,27"/><path d="M21.4,30.8 Q24,33.2 26.6,30.8"/></g></svg></span>
+          <div class="stack">
+            <div class="bubble">
+              <span class="tdot"></span><span class="tdot"></span><span class="tdot"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <div class="composer">
+      <div class="composer-inner">
+        <div class="field">
+          <textarea id="input" rows="1" aria-label="พิมพ์ข้อความถึงอิงอิง" placeholder="พิมพ์เล่าให้อิงอิงฟัง…"></textarea>
+        </div>
+        <button class="mic" id="micBtn" aria-label="พูดแทนการพิมพ์" title="พูดแทนการพิมพ์" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19 11a7 7 0 0 1-14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="send" id="send" aria-label="ส่งข้อความ">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 19V5M12 5l-6 6M12 5l6 6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <details class="crisis">
+      <summary>
+        <svg class="heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21s-7.5-4.6-10-9.2C.6 8.9 2 5.5 5.2 5.1 7 4.9 8.6 5.8 9.6 7.2c.5.7.8.7 1.3 0C11.9 5.8 13.5 4.9 15.3 5.1c3.2.4 4.6 3.8 3.2 6.7C19 16.4 12 21 12 21z"/>
+        </svg>
+        <span class="label">ถ้าตอนนี้รู้สึกไม่ไหว — ดูเบอร์ช่วยเหลือได้นะ</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </summary>
+      <div class="crisis-body">
+        <ul>
+          <li class="urgent">
+            <span class="lead">อันตรายถึงชีวิต / กำลังจะทำร้ายตัวเอง</span>
+            <b>โทร <span class="tel">1669</span> หรือไป ER ใกล้สุด ขอพบจิตแพทย์เวร</b>
+          </li>
+          <li>
+            <span class="lead">อยากคุยกับคนตอนนี้ (ฟรี ตลอด 24 ชม.)</span>
+            <b>สายด่วนสุขภาพจิต <span class="tel">1323</span></b>
+          </li>
+          <li>
+            <span class="lead">อยากให้มีคนรับฟังแบบไม่ระบุตัวตน</span>
+            <b>แอป Sati (สติ)</b>
+          </li>
+          <li>
+            <span class="lead">12:00–22:00 น.</span>
+            <b>Samaritans Thailand <span class="tel">02-113-6789</span></b>
+          </li>
+          <li>
+            <b>ทักแฟน / คนที่ไว้ใจที่สุด ให้รู้ว่าตอนนี้ไม่ไหว — เค้าไม่ได้อยู่คนเดียว</b>
+          </li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+<script>
+(function(){
+  // which profile is this window for? (chosen on the picker)
+  const PROFILE = new URLSearchParams(location.search).get('profile');
+  if(!PROFILE){ location.replace('/'); return; }
+  const KEY = new URLSearchParams(location.search).get('k');
+  let mode = 'chat';   // 'chat' | 'interview'
+
+  // Attach the access key to every request; merge any extra headers.
+  function hdr(extra){ var h = Object.assign({}, extra || {}); if(KEY) h['X-Jai-Key'] = KEY; return h; }
+
+  if('serviceWorker' in navigator && window.isSecureContext){
+    navigator.serviceWorker.register('/sw.js').catch(function(){});
+  }
+
+  // Show server version in drawer footer (consistent across web + Android).
+  // Android: tapping triggers native update check. Version number always reflects
+  // server features, not the APK wrapper version.
+  (function(){
+    var el = document.getElementById('appver');
+    var isAndroid = false;
+    try{ isAndroid = !!(window.Android && Android.appVersion); }catch(e){}
+    fetch('/healjai-version.json').then(function(r){ return r.json(); }).then(function(v){
+      el.textContent = 'ฮีลใจ v' + v.versionName + (isAndroid ? ' · แตะเพื่อเช็คอัปเดต' : '');
+      el.style.display = 'block';
+      if(isAndroid){
+        el.addEventListener('click', function(){ try{ if(Android.checkUpdate) Android.checkUpdate(); }catch(e){} });
+      } else {
+        el.style.cursor = 'default';
+      }
+    }).catch(function(){});
+  })();
+
+  const input = document.getElementById('input');
+  const send = document.getElementById('send');
+  const thread = document.getElementById('thread');
+  const scroll = document.getElementById('scroll');
+  const typing = document.getElementById('typing');
+  const openerRow = document.getElementById('openerRow');
+  const drawer = document.getElementById('drawer');
+  const scrim = document.getElementById('scrim');
+  const convlist = document.getElementById('convlist');
+
+  let convId = null;   // active conversation id
+
+  // load this profile's display + theme
+  fetch('/api/profiles', { headers: hdr() }).then(r=>r.json()).then(list=>{
+    const meta = list.find(p=>p.id === PROFILE);
+    if(!meta){ location.replace('/'); return; }
+    document.getElementById('wordmark').textContent = meta.wordmark;
+    document.getElementById('statusText').textContent = meta.status;
+    document.getElementById('opener').textContent = meta.opener;
+    document.title = meta.wordmark + ' — ' + meta.person;
+    var dperson = document.getElementById('drawerPerson'); if(dperson) dperson.textContent = 'พื้นที่ของ ' + meta.person;
+    if(meta.theme){
+      const s = document.documentElement.style;
+      s.setProperty('--accent', meta.theme.accent);
+      s.setProperty('--her-a', meta.theme.accent);
+      s.setProperty('--her-b', meta.theme.accentDark || meta.theme.accent);
+    }
+  }).catch(()=>{});
+
+  const MASCOT = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="24" fill="#e4ecdd"/><g fill="none" stroke="#7aa080" stroke-width="1.6" stroke-linecap="round"><path d="M24,14 C24,11.5 24,9.5 24,7.8"/></g><path d="M24,8.2 C26.2,5.4 28.8,4.4 31,4.4 C31,7 28.6,8.8 24,8.2 Z" fill="#83a888"/><path d="M24,9 C21.9,6.6 19.5,5.7 17.6,5.7 C17.6,8 19.9,9.6 24,9 Z" fill="#6f9576"/><path d="M24,13.6 C31,13.6 37,18.8 37,26.8 C37,34.6 31,40.8 24,40.8 C17,40.8 11,34.6 11,26.8 C11,18.8 17,13.6 24,13.6 Z" fill="#fafcf7" stroke="#c0d2b9" stroke-width="1.6"/><ellipse cx="15.8" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><ellipse cx="32.2" cy="30" rx="2.3" ry="1.5" fill="#f0bfa0" opacity="0.7"/><g fill="none" stroke="#46553f" stroke-width="1.7" stroke-linecap="round"><path d="M17,27 Q19,24.4 21,27"/><path d="M27,27 Q29,24.4 31,27"/><path d="M21.4,30.8 Q24,33.2 26.6,30.8"/></g></svg>';
+
+  function scrollToEnd(){ scroll.scrollTop = scroll.scrollHeight; }
+  scrollToEnd();
+
+  function grow(){
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+  }
+  input.addEventListener('input', grow);
+
+  function fmtTime(d){
+    try{
+      return d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',hour12:false});
+    }catch(e){
+      return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+    }
+  }
+  function nowTime(){ return fmtTime(new Date()); }
+  function tsTime(iso){ const d = iso ? new Date(iso) : new Date(); return fmtTime(isNaN(d)?new Date():d); }
+
+  // opener message is from อิงอิง
+  let lastSender = 'jai';
+
+  function addMessage(text, who, ts){
+    const row = document.createElement('div');
+    row.className = 'row ' + who + (who === lastSender ? ' grouped' : '');
+    lastSender = who;
+
+    if(who === 'jai'){
+      const av = document.createElement('span');
+      av.className = 'avatar';
+      av.setAttribute('aria-hidden','true');
+      av.innerHTML = MASCOT;
+      row.appendChild(av);
+    }
+    const stack = document.createElement('div');
+    stack.className = 'stack';
+    const b = document.createElement('div');
+    b.className = 'bubble appear';
+    b.textContent = text;
+    const t = document.createElement('span');
+    t.className = 'time';
+    t.textContent = ts ? tsTime(ts) : nowTime();
+    stack.appendChild(b);
+    stack.appendChild(t);
+    row.appendChild(stack);
+
+    thread.insertBefore(row, typing);
+    scrollToEnd();
+  }
+
+  function showTyping(){
+    typing.style.display = '';
+    typing.className = 'row jai' + (lastSender === 'jai' ? ' grouped' : '') + ' typing';
+    scrollToEnd();
+  }
+  function hideTyping(){ typing.style.display = 'none'; }
+
+  async function sendMessage(){
+    const text = input.value.trim();
+    if(!text) return;
+    removeIntroNudge();
+    addMessage(text, 'her');
+    input.value = '';
+    grow();
+    send.disabled = true;
+    showTyping();
+    try{
+      const res = await fetch('/chat', {
+        method: 'POST',
+        headers: hdr({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ profile: PROFILE, convId: convId, text, mode: mode, localDate: todayLocal() })
+      });
+      const data = await res.json();
+      hideTyping();
+      addMessage((data && data.reply) ? data.reply : '…', 'jai');
+      if(data && data.checkin) applyCheckin(data.checkin);
+      if(mode === 'chat' && data && data.convId){
+        const isNew = (convId !== data.convId);
+        convId = data.convId;
+        // refresh list (ordering + new entry); again shortly for the async title
+        refreshList();
+        if(isNew) setTimeout(refreshList, 4500);
+      }
+    }catch(e){
+      hideTyping();
+      addMessage('ขอโทษนะ ตอนนี้อิงอิงขัดข้องชั่วคราว ถ้าไม่ไหว โทร 1323 ได้เลย ฟรี ตลอด 24 ชม.', 'jai');
+    }finally{
+      send.disabled = false;
+      input.focus();
+    }
+  }
+
+  send.addEventListener('click', sendMessage);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !e.shiftKey){
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // Voice input. In the ฮีลใจ Android app, the browser speech API doesn't work, so we use
+  // a NATIVE bridge (Google voice dialog) that injects the transcript via window.__voiceResult.
+  // In a real desktop browser we fall back to the Web Speech API.
+  (function(){
+    var micBtn = document.getElementById('micBtn');
+    if(!micBtn) return;
+    var native = !!(window.Android && window.Android.startVoice);
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!native && !SR) return; // no voice capability -> keep mic hidden
+    micBtn.style.display = '';
+
+    if(native){
+      // In-app recognition: native drives the button animation + streams transcript.
+      var baseText = '';
+      window.__voiceState = function(s){ if(s === 'listening') micBtn.classList.add('listening'); else micBtn.classList.remove('listening'); };
+      window.__voiceResult = function(text, isFinal){
+        if(text == null) return;
+        input.value = (baseText ? baseText + ' ' : '') + text; grow();
+        if(isFinal) input.focus();
+      };
+      micBtn.addEventListener('click', function(){
+        if(micBtn.classList.contains('listening')){ try{ window.Android.stopVoice && window.Android.stopVoice(); }catch(e){} return; }
+        baseText = input.value.trim();
+        try{ window.Android.startVoice(); }catch(e){}
+      });
+      return;
+    }
+    // Desktop-browser fallback
+    var rec = new SR(); rec.lang = 'th-TH'; rec.interimResults = true; rec.continuous = false;
+    var listening = false, baseText = '';
+    rec.onresult = function(e){ var t=''; for(var i=e.resultIndex;i<e.results.length;i++) t+=e.results[i][0].transcript; input.value=(baseText?baseText+' ':'')+t; grow(); };
+    rec.onend = function(){ listening = false; micBtn.classList.remove('listening'); input.focus(); };
+    rec.onerror = function(){ listening = false; micBtn.classList.remove('listening'); };
+    micBtn.addEventListener('click', function(){
+      if(listening){ try{ rec.stop(); }catch(e){} return; }
+      baseText = input.value.trim();
+      try{ rec.start(); listening = true; micBtn.classList.add('listening'); }catch(e){}
+    });
+  })();
+
+  function addSysNote(text){
+    const n = document.createElement('div'); n.className = 'sysnote'; n.textContent = text;
+    thread.insertBefore(n, typing); scrollToEnd();
+  }
+
+  const introbtn = document.getElementById('introbtn');
+  const endbtn = document.getElementById('endbtn');
+  const endLabel = endbtn.querySelector('span');
+  // The end button is only the "save" action for the onboarding interview; chat has no end.
+  endbtn.style.display = 'none';
+
+  // Enter onboarding interview: Jai gently asks to get to know her; answers → her profile.
+  introbtn.addEventListener('click', async function(){
+    if(mode === 'interview') return;
+    mode = 'interview';
+    introbtn.disabled = true;
+    endbtn.style.display = '';
+    endLabel.textContent = 'บันทึก & เสร็จ';
+    endbtn.title = 'บันทึกสิ่งที่เล่า แล้วจบโหมดทำความรู้จัก';
+    addSysNote('โหมดเล่าเรื่องตัวเอง 🌱 อิงอิงจะค่อย ๆ ถามเพื่อรู้จักเค้ามากขึ้น เล่าได้ตามสบาย ข้ามข้อไหนก็บอกได้');
+    send.disabled = true; input.disabled = true;
+    showTyping();
+    try{
+      const res = await fetch('/interview/start', { method:'POST', headers: hdr({'Content-Type':'application/json'}), body: JSON.stringify({ profile: PROFILE }) });
+      const data = await res.json();
+      hideTyping();
+      addMessage((data && data.reply) ? data.reply : '…', 'jai');
+    }catch(e){ hideTyping(); addMessage('ขอโทษนะ เริ่มโหมดทำความรู้จักไม่ได้ตอนนี้ ลองใหม่อีกครั้งนะ', 'jai'); }
+    finally{ send.disabled = false; input.disabled = false; input.focus(); }
+  });
+
+  // End button = "save" for the onboarding interview only.
+  endbtn.addEventListener('click', async function(){
+    if(mode !== 'interview') return;
+    if(!confirm('บันทึกสิ่งที่เล่าให้อิงอิงรู้จักเค้า แล้วจบโหมดนี้ไหม?')) return;
+    endbtn.disabled = true; introbtn.disabled = true; send.disabled = true; input.disabled = true;
+    showTyping();
+    try{ await fetch('/interview/save', { method:'POST', headers: hdr({'Content-Type':'application/json'}), body: JSON.stringify({ profile: PROFILE }) }); }catch(e){}
+    hideTyping();
+    addMessage('ขอบคุณที่ให้อิงอิงรู้จักมากขึ้นนะ 🌿 อิงอิงจดจำสิ่งที่เค้าเล่าไว้แล้ว', 'jai');
+    mode = 'chat'; endbtn.style.display = 'none';
+    endbtn.disabled = false; introbtn.disabled = false; send.disabled = false; input.disabled = false; input.focus();
+  });
+
+  // ── Conversation history (Claude-browser style) ───────────────────────
+  function openDrawer(){ drawer.classList.add('open'); scrim.classList.add('open'); }
+  function closeDrawer(){ drawer.classList.remove('open'); scrim.classList.remove('open'); }
+  document.getElementById('menuBtn').addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  scrim.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeDrawer(); });
+
+  function clearThread(){
+    thread.querySelectorAll('.row, .sysnote, .checkcard, .intro-nudge').forEach(function(el){
+      if(el.id === 'openerRow' || el.id === 'typing') return;
+      el.remove();
+    });
+    lastSender = 'jai';
+  }
+  function showOpener(){ openerRow.style.display = ''; lastSender = 'jai'; }
+  function hideOpener(){ openerRow.style.display = 'none'; }
+
+  function dayLabel(iso){
+    const d = new Date(iso); if(isNaN(d)) return 'ก่อนหน้า';
+    const today = new Date(); const y = new Date(); y.setDate(today.getDate()-1);
+    const same = (a,b)=> a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+    if(same(d,today)) return 'วันนี้';
+    if(same(d,y)) return 'เมื่อวาน';
+    try{ return d.toLocaleDateString('th-TH',{day:'numeric',month:'short'}); }catch(e){ return 'ก่อนหน้า'; }
+  }
+
+  const TRASH = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  async function refreshList(){
+    let list = [];
+    try{ list = await (await fetch('/api/conversations?profile='+encodeURIComponent(PROFILE), { headers: hdr() })).json(); }catch(e){ return; }
+    if(!Array.isArray(list)) list = [];
+    convlist.innerHTML = '';
+    if(!list.length){ convlist.innerHTML = '<div class="empty">ยังไม่มีบทสนทนาที่บันทึกไว้</div>'; return; }
+    let lastGroup = null;
+    list.forEach(function(c){
+      const g = dayLabel(c.updated || c.created);
+      if(g !== lastGroup){
+        const h = document.createElement('div'); h.className = 'convgroup'; h.textContent = g;
+        convlist.appendChild(h); lastGroup = g;
+      }
+      const item = document.createElement('button');
+      item.className = 'convitem' + (c.id === convId ? ' active' : '');
+      const title = (c.title && c.title.trim()) ? c.title : 'บทสนทนาใหม่';
+      item.innerHTML = '<span class="ct"></span><span class="cd"></span>';
+      item.querySelector('.ct').textContent = title;
+      item.querySelector('.cd').textContent = tsTime(c.updated || c.created);
+      item.addEventListener('click', function(ev){ if(ev.target.closest('.conv-del')) return; selectConversation(c.id); });
+      const del = document.createElement('button');
+      del.className = 'conv-del'; del.title = 'ลบบทสนทนานี้'; del.setAttribute('aria-label','ลบบทสนทนานี้');
+      del.innerHTML = TRASH;
+      del.addEventListener('click', function(ev){ ev.stopPropagation(); deleteConversation(c.id); });
+      item.appendChild(del);
+      convlist.appendChild(item);
+    });
+  }
+
+  function flush(id){
+    if(!id) return;
+    try{ fetch('/api/conversation/flush', { method:'POST', headers: hdr({'Content-Type':'application/json'}), body: JSON.stringify({ profile: PROFILE, id: id }) }); }catch(e){}
+  }
+
+  async function renderConversation(id){
+    let conv = null;
+    try{ conv = await (await fetch('/api/conversation?profile='+encodeURIComponent(PROFILE)+'&id='+encodeURIComponent(id), { headers: hdr() })).json(); }catch(e){}
+    clearThread();
+    if(conv && Array.isArray(conv.messages) && conv.messages.length){
+      hideOpener();
+      conv.messages.forEach(function(m){ addMessage(m.text, m.role === 'her' ? 'her' : 'jai', m.ts); });
+    } else {
+      showOpener();
+    }
+    scrollToEnd();
+  }
+
+  async function selectConversation(id){
+    if(id === convId){ closeDrawer(); return; }
+    if(mode === 'interview') return;        // don't switch mid-interview
+    flush(convId);                          // remember the one we're leaving
+    convId = id;
+    closeDrawer();
+    await renderConversation(id);
+    refreshList();
+  }
+
+  async function newChat(){
+    if(mode === 'interview') return;
+    flush(convId);
+    let data = null;
+    try{ data = await (await fetch('/api/conversation/new', { method:'POST', headers: hdr({'Content-Type':'application/json'}), body: JSON.stringify({ profile: PROFILE }) })).json(); }catch(e){}
+    convId = (data && data.id) ? data.id : null;
+    clearThread(); showOpener(); scrollToEnd();
+    closeDrawer();
+    refreshList();
+    input.focus();
+  }
+  document.getElementById('newchat').addEventListener('click', newChat);
+
+  async function deleteConversation(id){
+    if(!confirm('ลบบทสนทนานี้ทิ้งไหม? จะกู้คืนไม่ได้นะ')) return;
+    try{ await fetch('/api/conversation', { method:'DELETE', headers: hdr({'Content-Type':'application/json'}), body: JSON.stringify({ profile: PROFILE, id: id }) }); }catch(e){}
+    if(id === convId){ convId = null; clearThread(); showOpener(); }
+    await refreshList();
+  }
+
+  // First-run nudge: only when there is no chat history at all, offer a one-tap
+  // "เล่าให้อิงอิงรู้จัก" (starts the onboarding interview).
+  function removeIntroNudge(){ var n = document.getElementById('introNudge'); if(n) n.remove(); }
+  function showIntroNudge(){
+    if(document.getElementById('introNudge')) return;
+    var wrap = document.createElement('div'); wrap.className = 'intro-nudge'; wrap.id = 'introNudge';
+    wrap.innerHTML =
+      '<button type="button" class="in-tell"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.5A8 8 0 1 1 21 12z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>เล่าให้อิงอิงรู้จัก</button>'
+      + '<button type="button" class="in-doc alt"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3v5h5M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>อัปโหลดเอกสารหมอ</button>'
+      + '<input type="file" id="docInput" accept="image/*" multiple style="display:none">';
+    wrap.querySelector('.in-tell').addEventListener('click', function(){ removeIntroNudge(); document.getElementById('introbtn').click(); });
+    var docInput = wrap.querySelector('#docInput');
+    wrap.querySelector('.in-doc').addEventListener('click', function(){ docInput.click(); });
+    docInput.addEventListener('change', function(){ if(docInput.files && docInput.files.length) handleDocUpload(docInput.files); });
+    thread.insertBefore(wrap, typing); scrollToEnd();
+  }
+
+  function fileToImage(file){
+    return new Promise(function(resolve, reject){
+      var r = new FileReader();
+      r.onload = function(){ var m = /^data:([^;]+);base64,(.*)$/.exec(r.result); if(m) resolve({ media_type: m[1], data: m[2] }); else reject(); };
+      r.onerror = reject; r.readAsDataURL(file);
+    });
+  }
+  async function handleDocUpload(files){
+    if(!confirm('เอกสารนี้เป็นข้อมูลสุขภาพที่อ่อนไหวมาก — จะถูกส่งให้อิงอิง (AI) อ่านเพื่อรู้จักเค้ามากขึ้น และเก็บเฉพาะ "ข้อมูลสำคัญ" ไว้ในเครื่องที่บ้าน รูปต้นฉบับจะไม่ถูกบันทึก ยืนยันอัปโหลดไหม?')) return;
+    removeIntroNudge();
+    addSysNote('กำลังส่งเอกสารให้อิงอิงอ่าน… 🌿 (รูปจะไม่ถูกเก็บไว้)');
+    showTyping();
+    try{
+      var images = [];
+      for(var i = 0; i < files.length && i < 6; i++){ images.push(await fileToImage(files[i])); }
+      var data = await (await fetch('/api/intake', { method:'POST', headers: hdr({'Content-Type':'application/json'}), body: JSON.stringify({ profile: PROFILE, convId: convId, images: images }) })).json();
+      hideTyping(); hideOpener();
+      addMessage((data && data.reply) ? data.reply : 'อิงอิงอ่านเอกสารแล้วนะ 🌿', 'jai');
+      if(data && data.convId) convId = data.convId;
+      refreshList();
+    }catch(e){ hideTyping(); addMessage('ขอโทษนะ อัปโหลดไม่สำเร็จ ลองใหม่อีกครั้งนะ', 'jai'); }
+  }
+
+  // Startup: open the most recent conversation, or start fresh if none exist.
+  (async function initConversations(){
+    let list = [];
+    try{ list = await (await fetch('/api/conversations?profile='+encodeURIComponent(PROFILE), { headers: hdr() })).json(); }catch(e){}
+    if(Array.isArray(list) && list.length){
+      convId = list[0].id;
+      await renderConversation(convId);
+    } else {
+      showOpener();
+      showIntroNudge();
+    }
+    refreshList();
+  })();
+
+  // ════════ Daily check-in · points · rewards ════════
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function todayLocal(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+  const SPROUT_MINI = '<svg viewBox="0 0 24 24" fill="none"><path d="M12 21c-1-6 2-9 7-10-3 5-4 7-7 10ZM12 21c1-5-1-8-6-9 2 4 3 6 6 9Z" stroke="#5f7e66" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const GROW_SVG = '<svg viewBox="0 0 64 64" fill="none"><ellipse cx="32" cy="55" rx="17" ry="4.5" fill="#dbe6d3"/><path d="M32 52 C32 42 32 34 32 27" stroke="#7aa080" stroke-width="2.4" stroke-linecap="round"/><path d="M32 36 C26 35 21 31 19 25 C26 24 31 28 32 35 Z" fill="#83a888" stroke="#6f9576" stroke-width="1" stroke-linejoin="round"/><path d="M32 31 C38 30 43 26 45 20 C38 19 33 23 32 30 Z" fill="#6f9576" stroke="#5f8568" stroke-width="1" stroke-linejoin="round"/><path d="M32 26 C28 22 27 17 29 12 C33 15 34 20 32 26 Z" fill="#83a888" stroke="#6f9576" stroke-width="1" stroke-linejoin="round"/><circle cx="32" cy="13" r="3.2" fill="#f1e2cf" stroke="#e3c9ab" stroke-width="1"/></svg>';
+  const FACE_LABELS = ['เศร้ามาก','เศร้า','เฉย ๆ','ดี','ดีมาก'];
+  function faceSVG(type, sel){
+    var c = sel ? '#f6f8f2' : '#46553f', eyes, mouth;
+    if(type===4){ eyes='<path d="M12,16 Q14,13.5 16,16"/><path d="M20,16 Q22,13.5 24,16"/>'; mouth='<path d="M11.5,22 Q18,29.5 24.5,22"/>'; }
+    else {
+      eyes='<circle cx="14" cy="15.5" r="1.5" fill="'+c+'" stroke="none"/><circle cx="22" cy="15.5" r="1.5" fill="'+c+'" stroke="none"/>';
+      if(type===0) mouth='<path d="M11.5,24.5 Q18,18.5 24.5,24.5"/>';
+      else if(type===1) mouth='<path d="M12.5,23.5 Q18,20 23.5,23.5"/>';
+      else if(type===2) mouth='<path d="M13,23 H23"/>';
+      else mouth='<path d="M12.5,22 Q18,26.5 23.5,22"/>';
+    }
+    return '<svg viewBox="0 0 36 36" fill="none"><g stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+eyes+mouth+'</g></svg>';
+  }
+  const CHIPS = {
+    hard: ['งาน/เรียน','นอนไม่พอ','เหงา/อยู่คนเดียว','ถูกเปรียบเทียบ','เรื่องเงิน','ความสัมพันธ์','สุขภาพ/ร่างกาย','คิดมาก/วิตกอนาคต','ไม่มีเหตุผลชัด','อื่น ๆ'],
+    good: ['ได้พัก','เจอเพื่อน/คนที่รัก','ออกกำลัง/เดิน','สัตว์เลี้ยง','ทำสำเร็จเล็ก ๆ','กินของอร่อย','ออกไปข้างนอก/โดนแดด','ได้ระบาย','อื่น ๆ']
+  };
+  const REWARD_ICONS = {
+    heart:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 20s-7-4.5-9.2-8.2C1.2 9 2.5 5.8 5.6 5.5 7.3 5.3 8.8 6.2 9.7 7.5c.4.6.7.6 1.1 0C11.7 6.2 13.2 5.3 14.9 5.5c3.1.3 4.4 3.5 2.8 6.3C19 15.5 12 20 12 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+    gift:'<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="9" width="17" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9h17M12 9v11M12 9C9.5 9 8 7.8 8 6.4 8 5.3 8.8 4.7 9.8 5.1 11.2 5.7 12 9 12 9Zm0 0c2.5 0 4-1.2 4-2.6 0-1.1-.8-1.7-1.8-1.3C12.8 5.7 12 9 12 9Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    sticker:'<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="15" cy="10" r="1.1" fill="currentColor"/><path d="M9 14.5c1.6 1.6 4.4 1.6 6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    sound:'<svg viewBox="0 0 24 24" fill="none"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    tree:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 21v-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 16c-4 0-6.5-2.6-6.5-6 0-3.8 3-6.5 6.5-6.5S18.5 6.2 18.5 10c0 3.4-2.5 6-6.5 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+  };
+  REWARD_ICONS.default = REWARD_ICONS.heart;
+
+  let progress = { streak:0, points:0, lastCheckinDate:null };
+  const checkinBtn = document.getElementById('checkinBtn');
+  const streakPill = document.getElementById('drawerProg');
+
+  function markDoneState(){
+    if(progress.lastCheckinDate && progress.lastCheckinDate === todayLocal()){
+      checkinBtn.classList.add('done'); checkinBtn.disabled = true;
+      var l = checkinBtn.querySelector('.lbl'); if(l) l.textContent = 'เช็คอินแล้ว';
+    }
+  }
+  function renderPill(){
+    document.getElementById('pillDays').textContent = (progress.streak||0) + ' วัน';
+    document.getElementById('pillPts').textContent = (progress.points||0) + ' แต้ม';
+    streakPill.style.display = '';
+    var sb = document.getElementById('shopBtn'); if(sb) sb.style.display = '';
+    markDoneState();
+  }
+  async function loadProgressState(){
+    try{ progress = await (await fetch('/api/progress?profile='+encodeURIComponent(PROFILE), { headers: hdr() })).json() || progress; }catch(e){}
+    renderPill();
+  }
+  // Called with the checkin object embedded in /chat and /api/checkin responses.
+  function applyCheckin(ci){
+    if(!ci || typeof ci.points !== 'number') return;
+    progress.points = ci.points; progress.streak = ci.streak;
+    if(ci.counted) progress.lastCheckinDate = todayLocal();
+    renderPill();
+  }
+
+  // ── Rewards bottom sheet ──
+  let rwScrim = null;
+  function ensureSheet(){
+    if(rwScrim) return;
+    rwScrim = document.createElement('div'); rwScrim.className = 'rscrim';
+    rwScrim.innerHTML = '<div class="rsheet" id="rsheet"></div>';
+    document.body.appendChild(rwScrim);
+    rwScrim.addEventListener('click', function(e){ if(e.target === rwScrim) closeSheet(); });
+  }
+  function closeSheet(){ if(rwScrim) rwScrim.classList.remove('open'); }
+  async function openSheet(){ ensureSheet(); closeDrawer(); rwScrim.classList.add('open'); await renderRewards(); }
+
+  async function renderRewards(){
+    const sheet = document.getElementById('rsheet');
+    let rewards = [];
+    try{ rewards = await (await fetch('/api/rewards?profile='+encodeURIComponent(PROFILE), { headers: hdr() })).json(); }catch(e){}
+    if(!Array.isArray(rewards)) rewards = [];
+    let html = '<div class="grab"></div>'
+      + '<div class="sheet-head"><div class="sprout-stage"><span class="rings"></span><span class="grow" aria-hidden="true">'+GROW_SVG+'</span></div>'
+      + '<div class="days">'+(progress.streak||0)+' วันติดกันแล้ว</div>'
+      + '<div class="pts-big">'+(progress.points||0)+' <small>แต้ม</small></div>'
+      + '<div class="warm">ทุกวันที่แวะมา คือชัยชนะแล้วนะ</div></div>'
+      + '<div class="rewards-lbl">รางวัลที่แลกได้</div>';
+    if(!rewards.length){ html += '<div class="sheet-msg" style="color:var(--ink-faint);font-size:14px;">ยังไม่มีรางวัล</div>'; }
+    rewards.forEach(function(r){
+      var afford = (progress.points||0) >= r.cost;
+      html += '<div class="reward'+(afford?'':' locked')+'"><span class="tile">'+(REWARD_ICONS[r.icon]||REWARD_ICONS.default)+'</span>'
+        + '<div class="meta"><div class="rname">'+esc(r.name)+'</div><div class="rcost">'+SPROUT_MINI+r.cost+' แต้ม</div></div>'
+        + (afford ? '<button class="rbtn" data-id="'+esc(r.id)+'" data-name="'+esc(r.name)+'">แลก</button>'
+                  : '<span class="rbtn muted">อีก '+(r.cost-(progress.points||0))+' แต้ม</span>')
+        + '</div>';
+    });
+    sheet.innerHTML = html;
+    sheet.querySelectorAll('.rbtn[data-id]').forEach(function(b){
+      b.addEventListener('click', function(){ confirmRedeem(b.getAttribute('data-id'), b.getAttribute('data-name')); });
+    });
+  }
+  function confirmRedeem(id, name){
+    const sheet = document.getElementById('rsheet');
+    sheet.innerHTML = '<div class="grab"></div><div class="sheet-msg">แลก <b>'+esc(name)+'</b> ด้วยแต้มที่สะสมมานะ</div>'
+      + '<div class="sheet-actions"><button class="primary" id="doRedeem">แลกเลย</button><button class="secondary" id="cancelRedeem">ยังก่อน</button></div>';
+    document.getElementById('cancelRedeem').addEventListener('click', renderRewards);
+    document.getElementById('doRedeem').addEventListener('click', function(){ doRedeem(id, name); });
+  }
+  async function doRedeem(id, name){
+    const sheet = document.getElementById('rsheet');
+    let data = null;
+    try{ data = await (await fetch('/api/redeem', { method:'POST', headers: hdr({'Content-Type':'application/json'}), body: JSON.stringify({ profile: PROFILE, rewardId: id, localDate: todayLocal() }) })).json(); }catch(e){}
+    if(data && data.ok){
+      progress.points = data.remaining; renderPill();
+      sheet.innerHTML = '<div class="grab"></div><div class="sheet-msg"><span class="bloom">🌸</span>แลกสำเร็จแล้ว 🎁<br>แลก <b>'+esc(name)+'</b> แล้วนะ'
+        + (data.code ? '<div class="ticket">รหัสรางวัล<br><b>'+esc(data.code)+'</b><br><span class="tk-sub">โชว์รหัสนี้ให้กีโน่ดูได้เลย</span></div>' : '')
+        + '<span style="color:var(--ink-soft);font-size:13px;">เหลือ '+data.remaining+' แต้ม</span></div>'
+        + '<div class="sheet-actions"><button class="primary" id="doneRedeem">เสร็จแล้ว</button></div>';
+      document.getElementById('doneRedeem').addEventListener('click', closeSheet);
+    } else {
+      sheet.innerHTML = '<div class="grab"></div><div class="sheet-msg">แต้มยังไม่พอแลกอันนี้นะ ไว้สะสมเพิ่มอีกนิด 🌿</div>'
+        + '<div class="sheet-actions"><button class="primary" id="backRedeem">กลับ</button></div>';
+      document.getElementById('backRedeem').addEventListener('click', renderRewards);
+    }
+  }
+  streakPill.addEventListener('click', openSheet);
+  var shopBtnEl = document.getElementById('shopBtn'); if(shopBtnEl) shopBtnEl.addEventListener('click', openSheet);
+
+  // ── Weekly / Monthly reflection with prev/next navigation ──
+  var THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  var THAI_MONTHS_FULL  = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  function addDays(d,n){ var dt=new Date(d+'T00:00:00Z'); dt.setUTCDate(dt.getUTCDate()+n); return dt.toISOString().slice(0,10); }
+  function addMonths(d,n){ var dt=new Date(d+'T00:00:00Z'); dt.setUTCMonth(dt.getUTCMonth()+n); return dt.toISOString().slice(0,10); }
+  function fmtWeek(s,e){
+    var sp=s.split('-'),ep=e.split('-');
+    var sm=THAI_MONTHS_SHORT[parseInt(sp[1])-1],em=THAI_MONTHS_SHORT[parseInt(ep[1])-1];
+    if(sp[1]===ep[1]) return sp[2]+'-'+ep[2]+' '+em+' '+sp[0];
+    return sp[2]+' '+sm+' - '+ep[2]+' '+em+' '+ep[0];
+  }
+  function fmtMonth(d){ var p=d.split('-'); return THAI_MONTHS_FULL[parseInt(p[1])-1]+' '+p[0]; }
+
+  async function openReview(mode, refDate){
+    if(!refDate) refDate = todayLocal();
+    ensureSheet(); closeDrawer(); rwScrim.classList.add('open');
+    var sheet = document.getElementById('rsheet');
+    sheet.innerHTML = '<div class="grab"></div><div class="sheet-msg" style="padding:34px 4px;">กำลังสรุป… 🌿</div>';
+    var data = null;
+    try{ data = await (await fetch('/api/weekly?profile='+encodeURIComponent(PROFILE)+'&date='+encodeURIComponent(refDate)+'&mode='+mode, { headers: hdr() })).json(); }catch(e){}
+    if(!data || !data.stats){
+      sheet.innerHTML = '<div class="grab"></div><div class="sheet-msg">เปิดสรุปไม่ได้ตอนนี้นะ</div><div class="sheet-actions"><button class="primary" id="wkClose">ปิด</button></div>';
+      document.getElementById('wkClose').addEventListener('click', closeSheet); return;
+    }
+    var s = data.stats;
+    var ws = data.windowStart, we = data.windowEnd;
+    var periodLabel = mode==='month' ? fmtMonth(ws) : fmtWeek(ws, we);
+    var today = todayLocal();
+    var canNext = mode==='week' ? we < today : ws.slice(0,7) < today.slice(0,7);
+    var navPrev = mode==='week' ? addDays(refDate,-7) : addMonths(refDate,-1);
+    var navNext = mode==='week' ? addDays(refDate,7)  : addMonths(refDate,1);
+
+    var html = '<div class="grab"></div>'
+      + '<div class="review-nav">'
+      + '<button class="nav-arr" id="rvPrev">‹</button>'
+      + '<span class="review-period">'+esc(periodLabel)+'</span>'
+      + '<button class="nav-arr'+(canNext?'':' hidden')+'" id="rvNext">›</button>'
+      + '</div>'
+      + '<div class="sheet-head"><div class="sprout-stage"><span class="rings"></span><span class="grow" aria-hidden="true">'+GROW_SVG+'</span></div>'
+      + '<div class="pts-big">'+s.daysShownUp+' <small>วันที่แวะมา</small></div>'
+      + '<div class="warm">ทุกวันที่แวะมามีค่าเสมอ</div></div>';
+    if(s.helpers && s.helpers.length){
+      html += '<div class="rewards-lbl">สิ่งที่ช่วยให้ดีขึ้นบ่อย</div><div class="chips" style="margin:0 2px 13px;">'
+        + s.helpers.slice(0,6).map(function(h){ return '<span class="chip sel" style="cursor:default;">'+esc(h.tag)+(h.n>1?' ×'+h.n:'')+'</span>'; }).join('')+'</div>';
+    }
+    if(s.triggers && s.triggers.length){
+      html += '<div class="rewards-lbl">สิ่งที่ทำให้หนักบ่อย</div><div class="chips" style="margin:0 2px 13px;">'
+        + s.triggers.slice(0,6).map(function(t){ return '<span class="chip" style="cursor:default;">'+esc(t.tag)+(t.n>1?' ×'+t.n:'')+'</span>'; }).join('')+'</div>';
+    }
+    if(data.reflection){
+      html += '<div class="sheet-msg" style="text-align:left;padding:12px 4px 2px;border-top:1px solid var(--line);margin-top:4px;">'+esc(data.reflection).replace(/\n/g,'<br>')+'</div>';
+    }
+    if(!s.count){ html += '<div class="sheet-msg" style="color:var(--ink-faint);">ยังไม่มีเช็คอินช่วงนี้ 🌿</div>'; }
+    html += '<div class="sheet-actions"><button class="primary" id="wkClose">ปิด</button></div>';
+    sheet.innerHTML = html;
+
+    document.getElementById('rvPrev').addEventListener('click', function(){ openReview(mode, navPrev); });
+    if(canNext) document.getElementById('rvNext').addEventListener('click', function(){ openReview(mode, navNext); });
+    document.getElementById('wkClose').addEventListener('click', closeSheet);
+  }
+  var weeklyBtnEl = document.getElementById('weeklyBtn'); if(weeklyBtnEl) weeklyBtnEl.addEventListener('click', function(){ openReview('week', todayLocal()); });
+  var monthlyBtnEl = document.getElementById('monthlyBtn'); if(monthlyBtnEl) monthlyBtnEl.addEventListener('click', function(){ openReview('month', todayLocal()); });
+
+  // ── Guided check-in flow (cards in the thread) ──
+  let ci = null;
+  function ccCard(inner){ var c = document.createElement('div'); c.className = 'checkcard'; c.innerHTML = inner; thread.insertBefore(c, typing); scrollToEnd(); return c; }
+  function disableCard(c){ c.querySelectorAll('button,textarea').forEach(function(b){ b.disabled = true; }); c.style.opacity = '.7'; }
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function startCheckin(){
+    if(mode === 'interview') return;
+    removeIntroNudge();
+    ci = { mood:-1, moodLabel:'', tagDir:'hard', tags:[], note:'' };
+    addSysNote('เช็คอินวันนี้ 🌿 ค่อย ๆ นะ ข้ามข้อไหนก็ได้');
+    checkinBtn.disabled = true;
+    stepMood();
+  }
+  function stepMood(){
+    var c = ccCard('<p class="cc-q">วันนี้รู้สึกยังไงบ้าง</p><div class="moodrow"></div><div class="cc-foot"><button class="skip">ข้าม</button><button class="next" disabled>ถัดไป '+ARROW+'</button></div>');
+    var row = c.querySelector('.moodrow');
+    for(var i=0;i<5;i++){ (function(i){
+      var b = document.createElement('button'); b.className='face'; b.type='button';
+      b.innerHTML = '<span class="disc">'+faceSVG(i,false)+'</span><span class="flbl">'+FACE_LABELS[i]+'</span>';
+      b.addEventListener('click', function(){
+        row.querySelectorAll('.face').forEach(function(x,xi){ x.classList.remove('sel'); x.querySelector('.disc').innerHTML = faceSVG(xi,false); });
+        b.classList.add('sel'); b.querySelector('.disc').innerHTML = faceSVG(i,true);
+        ci.mood = i; ci.moodLabel = FACE_LABELS[i]; c.querySelector('.next').disabled = false;
+      });
+      row.appendChild(b);
+    })(i); }
+    c.querySelector('.skip').addEventListener('click', function(){ disableCard(c); stepChips(); });
+    c.querySelector('.next').addEventListener('click', function(){ disableCard(c); stepChips(); });
+  }
+  function stepChips(){
+    ci.tagDir = (ci.mood >= 0 && ci.mood <= 1) ? 'hard' : 'good';
+    var set = CHIPS[ci.tagDir];
+    var q = ci.tagDir === 'hard' ? 'อะไรทำให้หนักวันนี้' : 'อะไรที่ช่วยให้วันนี้ดีขึ้น';
+    var c = ccCard('<p class="cc-q">'+q+' <span class="opt">(เลือกได้หลายอย่าง)</span></p><div class="chips"></div><div class="cc-foot"><button class="skip">ข้าม</button><button class="next">ถัดไป '+ARROW+'</button></div>');
+    var box = c.querySelector('.chips');
+    set.forEach(function(label){
+      var b = document.createElement('button'); b.className='chip'; b.type='button'; b.innerHTML = CHECK_SVG + esc(label);
+      b.addEventListener('click', function(){
+        b.classList.toggle('sel');
+        var idx = ci.tags.indexOf(label);
+        if(idx >= 0) ci.tags.splice(idx,1); else ci.tags.push(label);
+      });
+      box.appendChild(b);
+    });
+    c.querySelector('.skip').addEventListener('click', function(){ ci.tags = []; disableCard(c); stepNote(); });
+    c.querySelector('.next').addEventListener('click', function(){ disableCard(c); stepNote(); });
+  }
+  function stepNote(){
+    var c = ccCard('<p class="cc-q">อยากเล่าเพิ่มไหมว่าทำไมถึงรู้สึกแบบนั้น <span class="opt">(ไม่บังคับ)</span></p><textarea class="ftext" rows="2" placeholder="พิมพ์เล่าให้อิงอิงฟัง…"></textarea><div class="cc-foot"><button class="skip">ข้าม</button><button class="next">บันทึก '+ARROW+'</button></div>');
+    var ta = c.querySelector('.ftext');
+    c.querySelector('.skip').addEventListener('click', function(){ ci.note = ''; disableCard(c); submitCheckin(); });
+    c.querySelector('.next').addEventListener('click', function(){ ci.note = ta.value.trim(); disableCard(c); submitCheckin(); });
+  }
+  async function submitCheckin(){
+    showTyping();
+    let data = null;
+    try{
+      data = await (await fetch('/api/checkin/submit', { method:'POST', headers: hdr({'Content-Type':'application/json'}),
+        body: JSON.stringify({ profile: PROFILE, convId: convId, localDate: todayLocal(), moodLabel: ci.moodLabel, tagDir: ci.tagDir, tags: ci.tags, note: ci.note }) })).json();
+    }catch(e){}
+    hideTyping();
+    if(data && data.reply){
+      addMessage(data.reply, 'jai');
+      // Don't switch convId — check-in lives in its own conversation (visible in
+      // history drawer); the user stays in their current chat thread.
+      applyCheckin(data);
+      var earned = (typeof data.awarded === 'number' && data.awarded > 0) ? ('ได้ +' + data.awarded + ' แต้ม · ') : '';
+      addSysNote('เช็คอินวันนี้เสร็จแล้ว 🌿 ' + earned + 'ตอนนี้มี ' + (data.points || 0) + ' แต้ม · ต่อเนื่อง ' + (data.streak || 0) + ' วัน');
+      refreshList();
+    } else {
+      addMessage('ขอบคุณที่เช็คอินวันนี้นะ 🌿', 'jai');
+    }
+    checkinBtn.classList.add('done'); checkinBtn.disabled = true;
+    var l = checkinBtn.querySelector('.lbl'); if(l) l.textContent = 'เช็คอินแล้ว';
+  }
+  checkinBtn.addEventListener('click', startCheckin);
+
+  // ── Daily diary (event + why, cards in the thread) ──
+  // Doctor's recommendation: when something good or bad happens, note WHAT
+  // happened and WHY she thinks it happened. Event-driven, distinct from check-in.
+  let dy = null;
+  function startDiary(){
+    if(mode === 'interview') return;
+    closeDrawer(); removeIntroNudge();
+    dy = { dir:'', event:'', cause:'' };
+    addSysNote('เขียนบันทึกวันนี้ 🌿 มีเรื่องอะไรที่เกิดขึ้นแล้วอยากจดไว้ไหม (เรื่องดีหรือเรื่องหนักก็ได้)');
+    stepDiaryEvent();
+  }
+  function stepDiaryEvent(){
+    var c = ccCard('<p class="cc-q">วันนี้มีอะไรเกิดขึ้นบ้าง</p>'
+      + '<div class="chips" style="margin-bottom:10px;"><button class="chip" type="button" data-dir="good">🌤 เรื่องดี</button><button class="chip" type="button" data-dir="bad">🌧 เรื่องหนัก</button></div>'
+      + '<textarea class="ftext" rows="2" placeholder="เกิดอะไรขึ้น… เล่าให้อิงอิงฟัง"></textarea>'
+      + '<div class="cc-foot"><button class="next" disabled>ถัดไป '+ARROW+'</button></div>');
+    var ta = c.querySelector('.ftext'); var next = c.querySelector('.next');
+    function recheck(){ next.disabled = !(dy.dir && ta.value.trim()); }
+    c.querySelectorAll('.chip[data-dir]').forEach(function(b){
+      b.addEventListener('click', function(){
+        c.querySelectorAll('.chip[data-dir]').forEach(function(x){ x.classList.remove('sel'); });
+        b.classList.add('sel'); dy.dir = b.getAttribute('data-dir'); recheck();
+      });
+    });
+    ta.addEventListener('input', recheck);
+    next.addEventListener('click', function(){ dy.event = ta.value.trim(); disableCard(c); stepDiaryCause(); });
+  }
+  function stepDiaryCause(){
+    var q = dy.dir === 'good' ? 'คิดว่าทำไมถึงเกิดเรื่องดีนี้ขึ้น' : 'คิดว่าทำไมถึงเกิดเรื่องนี้ขึ้น';
+    var c = ccCard('<p class="cc-q">'+q+' <span class="opt">(ไม่บังคับ แต่หมออยากให้ลองสังเกตดู)</span></p>'
+      + '<textarea class="ftext" rows="2" placeholder="เพราะอะไร…"></textarea>'
+      + '<div class="cc-foot"><button class="skip">ข้าม</button><button class="next">บันทึก '+ARROW+'</button></div>');
+    var ta = c.querySelector('.ftext');
+    c.querySelector('.skip').addEventListener('click', function(){ dy.cause = ''; disableCard(c); submitDiary(); });
+    c.querySelector('.next').addEventListener('click', function(){ dy.cause = ta.value.trim(); disableCard(c); submitDiary(); });
+  }
+  async function submitDiary(){
+    showTyping();
+    let data = null;
+    try{
+      data = await (await fetch('/api/diary/submit', { method:'POST', headers: hdr({'Content-Type':'application/json'}),
+        body: JSON.stringify({ profile: PROFILE, convId: convId, localDate: todayLocal(), dir: dy.dir, event: dy.event, cause: dy.cause }) })).json();
+    }catch(e){}
+    hideTyping();
+    if(data && data.reply){
+      addMessage(data.reply, 'jai');
+      // Don't switch convId — diary entry lives in its own conversation (visible in
+      // history drawer); the user stays in their current chat thread.
+      applyCheckin(data);
+      var earned = (typeof data.awarded === 'number' && data.awarded > 0) ? ('ได้ +' + data.awarded + ' แต้ม · ') : '';
+      addSysNote('บันทึกวันนี้เรียบร้อย 🌿 ' + earned + 'ตอนนี้มี ' + (data.points || 0) + ' แต้ม · ต่อเนื่อง ' + (data.streak || 0) + ' วัน');
+      refreshList();
+    } else {
+      addMessage('ขอบคุณที่จดบันทึกวันนี้นะ 🌿', 'jai');
+    }
+  }
+  var diaryBtnEl = document.getElementById('diaryBtn'); if(diaryBtnEl) diaryBtnEl.addEventListener('click', startDiary);
+
+  // ── Diary history (สมุดบันทึก, bottom-sheet) ──
+  async function openDiaryLog(){
+    ensureSheet(); closeDrawer(); rwScrim.classList.add('open');
+    var sheet = document.getElementById('rsheet');
+    sheet.innerHTML = '<div class="grab"></div><div class="sheet-msg" style="padding:34px 4px;">กำลังเปิดสมุดบันทึก… 🌿</div>';
+    var data = null;
+    try{ data = await (await fetch('/api/diary?profile='+encodeURIComponent(PROFILE), { headers: hdr() })).json(); }catch(e){}
+    if(!data || !data.entries){ sheet.innerHTML = '<div class="grab"></div><div class="sheet-msg">เปิดสมุดบันทึกไม่ได้ตอนนี้นะ</div><div class="sheet-actions"><button class="primary" id="dgClose">ปิด</button></div>'; document.getElementById('dgClose').addEventListener('click', closeSheet); return; }
+    var html = '<div class="grab"></div><div class="sheet-head"><div class="warm" style="margin-top:2px;">สมุดบันทึก · เรื่องที่เกิดขึ้นและสาเหตุ</div></div>';
+    if(!data.entries.length){
+      html += '<div class="sheet-msg" style="color:var(--ink-faint);">ยังไม่มีบันทึก ลองเขียนเรื่องแรกวันนี้ก็ได้นะ 🌿</div>';
+    } else {
+      html += '<div style="max-height:52vh;overflow:auto;padding:2px;">';
+      var lastDate = '';
+      data.entries.forEach(function(e){
+        if(e.date !== lastDate){ html += '<div class="rewards-lbl" style="margin-top:12px;">'+esc(e.date)+'</div>'; lastDate = e.date; }
+        var ico = e.dir === 'good' ? '🌤' : '🌧';
+        html += '<div style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:7px 2px;background:rgba(251,247,239,.6);">'
+          + '<div style="font-weight:600;">'+ico+' '+esc(e.event||'')+'</div>'
+          + (e.cause ? '<div style="color:var(--ink-faint);font-size:.92em;margin-top:4px;">เพราะ: '+esc(e.cause)+'</div>' : '')
+          + '</div>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="sheet-actions"><button class="primary" id="dgClose">ปิด</button></div>';
+    sheet.innerHTML = html;
+    document.getElementById('dgClose').addEventListener('click', closeSheet);
+  }
+  var diaryLogBtnEl = document.getElementById('diaryLogBtn'); if(diaryLogBtnEl) diaryLogBtnEl.addEventListener('click', openDiaryLog);
+
+  // ── Ambient sound engine (Web Audio API, fully offline) ──────────────────
+  var _sndCtx = null, _sndSources = [], _sndGain = null, _sndIdx = 0;
+  var SND_MODES = [
+    null,
+    { label: 'ฝน 🌧' },
+    { label: 'คลื่น 🌊' },
+    { label: 'ลม 🍃' },
+  ];
+
+  function _getSndCtx(){
+    if(!_sndCtx) _sndCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(_sndCtx.state === 'suspended') _sndCtx.resume();
+    return _sndCtx;
+  }
+
+  function _stopSnd(){
+    _sndSources.forEach(function(n){ try{ n.stop(); }catch(e){} });
+    _sndSources = [];
+    if(_sndGain){ _sndGain.disconnect(); _sndGain = null; }
+  }
+
+  function _makePinkBuf(ctx, secs){
+    var len = Math.floor(ctx.sampleRate * secs);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+    for(var i=0;i<len;i++){
+      var w = Math.random()*2-1;
+      b0=.99886*b0+w*.0555179; b1=.99332*b1+w*.0750759;
+      b2=.96900*b2+w*.1538520; b3=.86650*b3+w*.3104856;
+      b4=.55000*b4+w*.5329522; b5=-.7616*b5-w*.0168980;
+      d[i] = (b0+b1+b2+b3+b4+b5+b6+w*.5362)*0.11;
+      b6 = w*0.115926;
+    }
+    return buf;
+  }
+
+  function _makeBrownBuf(ctx, secs){
+    var len = Math.floor(ctx.sampleRate * secs);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0), last = 0;
+    for(var i=0;i<len;i++){
+      last = (last + (Math.random()*2-1)*0.02)*0.998;
+      d[i] = last * 3.5;
+    }
+    return buf;
+  }
+
+  function _makeWhiteBuf(ctx, secs){
+    var len = Math.floor(ctx.sampleRate * secs);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for(var i=0;i<len;i++) d[i] = (Math.random()*2-1)*0.5;
+    return buf;
+  }
+
+  function _playSnd(idx){
+    _stopSnd();
+    if(!idx) return;
+    var ctx = _getSndCtx();
+    _sndGain = ctx.createGain();
+    _sndGain.connect(ctx.destination);
+
+    var buf, dest = _sndGain;
+    if(idx === 1){
+      // Rain: pink noise, gentle volume
+      buf = _makePinkBuf(ctx, 6);
+      _sndGain.gain.value = 0.5;
+    } else if(idx === 2){
+      // Waves: brown noise + slow LFO for swell
+      buf = _makeBrownBuf(ctx, 6);
+      _sndGain.gain.value = 0.55;
+      var lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+      lfo.frequency.value = 0.1; lfoG.gain.value = 0.2;
+      lfo.connect(lfoG); lfoG.connect(_sndGain.gain);
+      lfo.start(); _sndSources.push(lfo);
+    } else {
+      // Wind: white noise through bandpass filter
+      buf = _makeWhiteBuf(ctx, 6);
+      var filt = ctx.createBiquadFilter();
+      filt.type = 'bandpass'; filt.frequency.value = 650; filt.Q.value = 0.7;
+      filt.connect(_sndGain); dest = filt;
+      _sndGain.gain.value = 0.45;
+    }
+
+    var src = ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    src.connect(dest); src.start();
+    _sndSources.push(src);
+  }
+
+  var _toastTimer = null;
+  function _showSndToast(label){
+    var t = document.getElementById('sndToast');
+    if(!t) return;
+    t.textContent = label; t.classList.add('show');
+    if(_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1800);
+  }
+
+  var sndBtn = document.getElementById('sndBtn');
+  if(sndBtn){
+    sndBtn.addEventListener('click', function(){
+      _sndIdx = (_sndIdx + 1) % SND_MODES.length;
+      var mode = SND_MODES[_sndIdx];
+      if(mode){
+        _playSnd(_sndIdx);
+        sndBtn.classList.add('on');
+        sndBtn.title = mode.label;
+        sndBtn.setAttribute('aria-label', mode.label);
+        _showSndToast(mode.label);
+      } else {
+        _stopSnd();
+        sndBtn.classList.remove('on');
+        sndBtn.title = 'เสียงผ่อนคลาย';
+        sndBtn.setAttribute('aria-label', 'เสียงผ่อนคลาย');
+        _showSndToast('ปิดเสียง');
+      }
+    });
+  }
+
+  loadProgressState();
+})();
+</script>
+</body>
+</html>
